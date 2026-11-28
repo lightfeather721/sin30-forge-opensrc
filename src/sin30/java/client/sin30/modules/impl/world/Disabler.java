@@ -1,0 +1,472 @@
+package client.sin30.modules.impl.exploit;
+
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.Random;
+import net.minecraft.client.gui.screens.ProgressScreen;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientboundLoginPacket;
+import net.minecraft.network.protocol.game.ClientboundOpenScreenPacket;
+import net.minecraft.network.protocol.game.ClientboundPingPacket;
+import net.minecraft.network.protocol.game.ServerboundContainerClosePacket;
+import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
+import net.minecraft.network.protocol.game.ServerboundPongPacket;
+import net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket;
+import net.minecraft.network.protocol.game.ServerboundUseItemOnPacket;
+import net.minecraft.util.Mth;
+import client.sin30.event.impl.PacketEvent;
+import client.sin30.event.impl.SprintEvent;
+import client.sin30.event.impl.TickEvent;
+import client.sin30.modules.Category;
+import client.sin30.modules.Module;
+import client.sin30.modules.impl.player.InvManager;
+import client.sin30.settings.impl.BooleanSetting;
+import client.sin30.utils.animation.Timer;
+import client.sin30.utils.math.MathUtil;
+import client.sin30.utils.misc.ChatUtil;
+import client.sin30.utils.misc.PacketUtil;
+import client.sin30.utils.misc.ReflectionUtil;
+import client.sin30.utils.rotation.RotationSmoother;
+import client.sin30.event.EventTarget;
+
+/**
+ *
+ *
+ * <ol>
+ * </ol>
+ */
+public class Disabler
+extends Module {
+    public static Disabler INSTANCE;
+    private final BooleanSetting badPacketsA = new BooleanSetting("Grim Bad PacketsA", true);
+    private final BooleanSetting grimBadPacketsD = new BooleanSetting("Grim BadPacketsD", true);
+    private final BooleanSetting grimBadPacketY = new BooleanSetting("Grim Bad PacketY", true);
+    private final BooleanSetting grimDuplicateRotPlace = new BooleanSetting("Grim Duplicate RotPlace", true);
+    private final BooleanSetting silentInventory = new BooleanSetting("Silent Inventory", true);
+    private final BooleanSetting acaFastSwitch = new BooleanSetting("ACA Fast Switch", true);
+    private final BooleanSetting acaInventoryFrequency = new BooleanSetting("ACA Inventory Frequency", true);
+    private final BooleanSetting acaAimStep = new BooleanSetting("ACA Aim Step", true);
+    private final BooleanSetting acaPerfectRotation = new BooleanSetting("ACA Perfect Rotation", true);
+    private final BooleanSetting themisBlink = new BooleanSetting("Themis Blink", true);
+    private final BooleanSetting onlyRemoteServer = new BooleanSetting("Only Remote Server", false);
+    private final BooleanSetting logging = new BooleanSetting("Logging", false);
+
+    private int lastSentSlot = -1;
+    private long inventoryOpenTime = 0L;
+    private boolean inventoryOpen = false;
+    private final Timer inventoryTimer = new Timer();
+    private ServerboundContainerClosePacket storedClosePacket = null;
+    private long inventoryCloseDelay = 0L;
+
+    private long themisBlinkLastSend = System.currentTimeMillis();
+    private int themisBlinkCount = 0;
+    private int lastPingId = Integer.MIN_VALUE;
+    private long lastPingAt = 0L;
+
+    private float lastYaw = 0.0f;
+    private float lastPitch = 0.0f;
+    private boolean hasRotationHistory = false;
+    private float yawDelta = 0.0f;
+    private float pitchDelta = 0.0f;
+
+    private final Random random = new Random();
+    private static final double[] perfectRotSteps = new double[]{0.0, 5.625, 11.25, 16.875, 22.5, 28.125, 33.75, 39.375, 45.0, 50.625, 56.25, 61.875, 67.5, 73.125, 78.75, 84.375, 90.0};
+    private float currentYaw = 0.0f;
+    private float currentPitch = 0.0f;
+    private float yawDiff = 0.0f;
+    private float pitchDiff = 0.0f;
+    private float lastPlacedYawDiff = 0.0f;
+    private float lastPlacedPitchDiff = 0.0f;
+    private boolean rotated = false;
+    private boolean sawRotationPacket = false;
+
+    private final Deque<Integer> pendingSlots = new ArrayDeque<>();
+    private static final int MAX_PENDING_SLOTS = 9;
+
+    public Disabler() {
+        super("Disabler", Category.WORLD);
+        INSTANCE = this;
+    }
+
+    public void log(String string) {
+        if (INSTANCE != null && INSTANCE.isEnabled() && this.logging.getValue()) {
+            ChatUtil.print("[Disabler] " + string);
+        }
+    }
+
+    public void resetState() {
+        this.lastSentSlot = -1;
+        this.inventoryOpenTime = 0L;
+        this.inventoryOpen = false;
+        this.storedClosePacket = null;
+        this.inventoryCloseDelay = 0L;
+        this.lastYaw = 0.0f;
+        this.lastPitch = 0.0f;
+        this.hasRotationHistory = false;
+        this.yawDelta = 0.0f;
+        this.pitchDelta = 0.0f;
+        this.currentYaw = 0.0f;
+        this.currentPitch = 0.0f;
+        this.yawDiff = 0.0f;
+        this.pitchDiff = 0.0f;
+        this.lastPlacedYawDiff = 0.0f;
+        this.lastPlacedPitchDiff = 0.0f;
+        this.rotated = false;
+        this.sawRotationPacket = false;
+        this.lastPingId = Integer.MIN_VALUE;
+        this.lastPingAt = 0L;
+        this.themisBlinkCount = 0;
+        this.pendingSlots.clear();
+    }
+
+    @Override
+    public void onEnable() {
+        this.resetState();
+    }
+
+    @Override
+    public void onDisable() {
+        this.resetState();
+    }
+
+    @EventTarget
+    public void onTick(TickEvent event) {
+        if (mc.player == null || this.pendingSlots.isEmpty()) {
+            return;
+        }
+        Integer next = this.pendingSlots.poll();
+        if (next == null) {
+            return;
+        }
+        PacketUtil.sendQueued(new ServerboundSetCarriedItemPacket(next));
+        this.lastSentSlot = next;
+        this.log("Paced slot switch: " + next + " remaining=" + this.pendingSlots.size());
+    }
+
+    @EventTarget(value=0)
+    public void onPacket(PacketEvent packetEvent) {
+        if (mc.player == null || mc.isSingleplayer() && this.onlyRemoteServer.getValue()) {
+            return;
+        }
+        Packet<?> packet = packetEvent.getPacket();
+        if (packet instanceof ClientboundLoginPacket) {
+            this.resetState();
+            return;
+        }
+        if (packet instanceof ClientboundPingPacket ping) {
+            this.lastPingId = ping.getId();
+            this.lastPingAt = System.currentTimeMillis();
+            return;
+        }
+        if (mc.player.isSpectator() || !mc.player.isAlive() || mc.player.isDeadOrDying() || mc.screen instanceof ProgressScreen) {
+            this.resetState();
+            return;
+        }
+        if (this.storedClosePacket != null && this.inventoryTimer.hasPassed(this.inventoryCloseDelay)) {
+            PacketUtil.sendQueued(this.storedClosePacket);
+            this.log("InventoryFrequency: Released stored close packet");
+            this.storedClosePacket = null;
+        }
+        if (packet instanceof ClientboundOpenScreenPacket) {
+            this.inventoryOpenTime = System.currentTimeMillis();
+            this.inventoryOpen = true;
+            this.log("Inventory opened at: " + this.inventoryOpenTime);
+        }
+        if (packet instanceof ServerboundSetCarriedItemPacket carriedItemPacket) {
+            int slot = carriedItemPacket.getSlot();
+            if (this.badPacketsA.getValue() && slot == this.lastSentSlot && slot != -1) {
+                packetEvent.setCancelled(true);
+                this.log("BadPacketsA: Cancelled duplicate slot packet: " + slot);
+                return;
+            }
+            if (this.acaFastSwitch.getValue() && this.lastSentSlot != -1 && slot != this.lastSentSlot
+                    && Math.abs(slot - this.lastSentSlot) > 2 && !this.isWrapAroundSlot(this.lastSentSlot, slot)) {
+                this.enqueueIntermediateSlots(this.lastSentSlot, slot);
+                packetEvent.setCancelled(true);
+                this.log("FastSwitch: pacing slot " + this.lastSentSlot + " -> " + slot);
+                return;
+            }
+            this.lastSentSlot = slot;
+            this.log("Processed slot switch: " + this.lastSentSlot + " -> " + slot);
+        }
+        // Grim BadPacket-Y: Clamp invalid hotbar slot values (0-8)
+        if (this.grimBadPacketY.getValue() && packet instanceof ServerboundSetCarriedItemPacket slotPacket) {
+            int slotValue = slotPacket.getSlot();
+            if (slotValue < 0 || slotValue > 8) {
+                int clampedSlot = Math.max(0, Math.min(8, slotValue));
+                packetEvent.setPacket(new ServerboundSetCarriedItemPacket(clampedSlot));
+                this.log("Grim BadPacketY: Clamped invalid slot from " + slotValue + " to " + clampedSlot);
+            }
+        }
+        //
+        if (this.grimBadPacketsD.getValue() && packet instanceof ServerboundMovePlayerPacket movePacket) {
+            if (movePacket.hasRotation()) {
+                float pitch = ReflectionUtil.getXRot(movePacket);
+                if (!(pitch >= -90.0f && pitch <= 90.0f)) {
+                    float clamped = MathUtil.clampPitch(pitch);
+                    ReflectionUtil.setXRot(movePacket, clamped);
+                    this.log("BadPacketsD: Clamped invalid pitch " + pitch + " -> " + clamped);
+                }
+            }
+        }
+        if (this.acaInventoryFrequency.getValue() && packet instanceof ServerboundContainerClosePacket closePacket) {
+            if (this.inventoryOpen) {
+                long now = System.currentTimeMillis();
+                long openDuration = now - this.inventoryOpenTime;
+                if (openDuration <= 150L) {
+                    packetEvent.setCancelled(true);
+                    this.storedClosePacket = closePacket;
+                    this.inventoryCloseDelay = 151L - openDuration;
+                    this.inventoryTimer.reset();
+                    this.log("InventoryFrequency: Storing close packet, will send after " + this.inventoryCloseDelay + "ms");
+                    this.inventoryOpen = false;
+                    return;
+                }
+                this.inventoryOpen = false;
+                this.log("InventoryFrequency: Allowed close packet after " + openDuration + "ms");
+            }
+        }
+        if (this.themisBlink.getValue()) {
+            this.handleThemisBlink(packet);
+        }
+        if (this.grimDuplicateRotPlace.getValue()) {
+            if (packet instanceof ServerboundMovePlayerPacket movePacket) {
+                if (movePacket.hasRotation()) {
+                    this.trackPlaceRotation(movePacket);
+                }
+            } else if (packet instanceof ServerboundUseItemOnPacket && this.rotated) {
+                this.lastPlacedYawDiff = this.yawDiff;
+                this.lastPlacedPitchDiff = this.pitchDiff;
+                this.rotated = false;
+            }
+        }
+        if ((this.acaAimStep.getValue() || this.acaPerfectRotation.getValue()) && packet instanceof ServerboundMovePlayerPacket movePacket2) {
+            this.applyAimChecks(movePacket2);
+        }
+    }
+
+    private void handleThemisBlink(Packet<?> packet) {
+        boolean isStatusPacket = packet instanceof ServerboundMovePlayerPacket.StatusOnly || packet instanceof ServerboundPongPacket;
+        if (isStatusPacket) {
+            ++this.themisBlinkCount;
+        }
+        if (this.lastPingId == Integer.MIN_VALUE) {
+            return;
+        }
+        long now = System.currentTimeMillis();
+        if (now - this.themisBlinkLastSend <= 200L) {
+            return;
+        }
+        if (now - this.lastPingAt > 2000L) {
+            return;
+        }
+        if (!(packet instanceof ServerboundMovePlayerPacket.StatusOnly)) {
+            return;
+        }
+        this.themisBlinkLastSend = now;
+        this.themisBlinkCount = 0;
+        PacketUtil.sendQueued(new ServerboundPongPacket(this.lastPingId));
+    }
+
+    private void trackPlaceRotation(ServerboundMovePlayerPacket movePacket) {
+        float prevYaw = this.currentYaw;
+        float prevPitch = this.currentPitch;
+        this.currentYaw = ReflectionUtil.getYRot(movePacket);
+        this.currentPitch = ReflectionUtil.getXRot(movePacket);
+        this.yawDiff = Math.abs(Mth.wrapDegrees(this.currentYaw - prevYaw));
+        this.pitchDiff = Math.abs(this.currentPitch - prevPitch);
+        this.rotated = true;
+        double step = rotationStep();
+
+        if (this.yawDiff > 2.0f && Math.abs(this.yawDiff - this.lastPlacedYawDiff) < 1.0E-4) {
+            float newYaw = this.shiftDeltaWholeSteps(this.currentYaw, prevYaw, step);
+            ReflectionUtil.setYRot(movePacket, newYaw);
+            this.log("DuplicateRotPlace: yaw delta " + this.yawDiff + " -> " + this.currentYaw + "/" + newYaw);
+        }
+        if (this.pitchDiff > 2.0f && Math.abs(this.pitchDiff - this.lastPlacedPitchDiff) < 1.0E-4) {
+            float newPitch = MathUtil.clampPitch(this.shiftDeltaWholeSteps(this.currentPitch, prevPitch, step));
+            ReflectionUtil.setXRot(movePacket, newPitch);
+            this.log("DuplicateRotPlace: pitch delta " + this.pitchDiff + " -> " + this.currentPitch + "/" + newPitch);
+        }
+        if (this.sawRotationPacket && this.yawDiff > 1.0E-5f && Math.abs(this.yawDiff - this.lastPlacedYawDiff) < 1.0E-4) {
+            float newYaw = this.shiftDeltaWholeSteps(this.currentYaw, prevYaw, step);
+            ReflectionUtil.setYRot(movePacket, newYaw);
+            this.currentYaw = newYaw;
+            this.log("DuplicateRotPlace: nudged repeated yaw delta to " + newYaw);
+        }
+        this.sawRotationPacket = true;
+    }
+
+    private float shiftDeltaWholeSteps(float current, float previous, double step) {
+        if (step <= 0.0) {
+            return current;
+        }
+        double delta = Mth.wrapDegrees(current - previous);
+        long cells = Math.round(delta / step);
+        long shifted = cells + (delta >= 0.0 ? 1L : -1L);
+        return (float) (previous + shifted * step);
+    }
+
+    private void applyAimChecks(ServerboundMovePlayerPacket movePacket) {
+        float yawAim = ReflectionUtil.getYRot(movePacket);
+        float pitchAim = ReflectionUtil.getXRot(movePacket);
+        boolean modified = false;
+        if (this.acaAimStep.getValue() && this.isAimStepRotation(yawAim, pitchAim)) {
+            float[] fixed = this.applyAimStep(yawAim, pitchAim);
+            yawAim = fixed[0];
+            pitchAim = fixed[1];
+            modified = true;
+        }
+        if (this.acaPerfectRotation.getValue()) {
+            float[] fixed = this.applyPerfectRotation(yawAim, pitchAim);
+            if (fixed[0] != yawAim || fixed[1] != pitchAim) {
+                yawAim = fixed[0];
+                pitchAim = fixed[1];
+                modified = true;
+                this.log("PerfectRotation: Modified rotation");
+            }
+        }
+        if (modified) {
+            ReflectionUtil.setYRot(movePacket, yawAim);
+            ReflectionUtil.setXRot(movePacket, MathUtil.clampPitch(pitchAim));
+        }
+        this.lastYaw = ReflectionUtil.getYRot(movePacket);
+        this.lastPitch = ReflectionUtil.getXRot(movePacket);
+        this.hasRotationHistory = true;
+    }
+
+    @EventTarget
+    public void onSprint(SprintEvent event) {
+        if (!this.silentInventory.getValue()) return;
+        if (this.hasActions() && mc.player != null && mc.player.isSprinting()) {
+            InvManager.INSTANCE.suppressSprintForInventory();
+        }
+    }
+
+    private boolean hasActions() {
+        return InvManager.INSTANCE != null
+                && InvManager.INSTANCE.isEnabled()
+                && !InvManager.INSTANCE.isInventoryOnly()
+                && InvManager.INSTANCE.hasPendingActions();
+    }
+
+    private boolean isAimStepRotation(float yaw, float pitch) {
+        if (!this.hasRotationHistory) {
+            return false;
+        }
+        double yawDelta = Math.abs(Mth.wrapDegrees(yaw - this.lastYaw));
+        double pitchDelta = Math.abs(pitch - this.lastPitch);
+        boolean yawStuck = yawDelta < 1.0E-5 && pitchDelta > 1.0;
+        boolean pitchStuck = pitchDelta < 1.0E-5 && yawDelta > 1.0;
+        return yawStuck || pitchStuck;
+    }
+
+    private float[] applyAimStep(float yaw, float pitch) {
+        double yawDelta = Math.abs(Mth.wrapDegrees(yaw - this.lastYaw));
+        double pitchDelta = Math.abs(pitch - this.lastPitch);
+        double step = rotationStep();
+        float newYaw = yaw;
+        float newPitch = pitch;
+        if (yawDelta < 1.0E-5 && pitchDelta > 1.0) {
+            newYaw = this.shiftDeltaWholeSteps(yaw, this.lastYaw, step);
+        }
+        if (pitchDelta < 1.0E-5 && yawDelta > 1.0) {
+            newPitch = this.shiftDeltaWholeSteps(pitch, this.lastPitch, step);
+        }
+        return new float[]{newYaw, newPitch};
+    }
+
+    private float[] applyPerfectRotation(float yaw, float pitch) {
+        if (!this.hasRotationHistory) {
+            return new float[]{yaw, pitch};
+        }
+        double step = rotationStep();
+        double yawDelta = Math.abs(Mth.wrapDegrees(yaw - this.lastYaw));
+        double pitchDelta = Math.abs(pitch - this.lastPitch);
+        float newYaw = yaw;
+        float newPitch = pitch;
+        if (!this.isNearZeroOrMultiple(yawDelta) && this.isKnownRotationStep(yawDelta)) {
+            newYaw = this.snapOffKnownStep(yaw, this.lastYaw, step);
+        }
+        if (!this.isNearZeroOrMultiple(pitchDelta) && this.isKnownRotationStep(pitchDelta)) {
+            newPitch = MathUtil.clampPitch(this.snapOffKnownStep(pitch, this.lastPitch, step));
+        }
+        return new float[]{newYaw, newPitch};
+    }
+
+    /** Mouse step for the current sensitivity - the same lattice {@link RotationSmoother} quantises to. */
+    private static double rotationStep() {
+        return RotationSmoother.sensitivityStep();
+    }
+
+    private float snapOffKnownStep(float current, float previous, double step) {
+        if (step <= 0.0) return current;
+        long cell = Math.round((current - previous) / step);
+        for (long offset = 1; offset <= 4; ++offset) {
+            long down = cell - offset;
+            if (!this.isKnownRotationStep(Math.abs(down * step))) {
+                return (float) (previous + down * step);
+            }
+            long up = cell + offset;
+            if (!this.isKnownRotationStep(Math.abs(up * step))) {
+                return (float) (previous + up * step);
+            }
+        }
+        return current;
+    }
+
+    private boolean isMoving() {
+        return mc.player != null && mc.player.getDeltaMovement().lengthSqr() > 0.001;
+    }
+
+    private boolean isNearZeroOrMultiple(double value) {
+        return Math.abs(value) <= 1.0E-10 || this.isMultipleOf(360.0, value);
+    }
+
+    private boolean isKnownRotationStep(double value) {
+        if (Double.isInfinite(value) || Double.isNaN(value)) {
+            return false;
+        }
+        for (double step : perfectRotSteps) {
+            if (!this.isMultipleOf(step, value)) continue;
+            return true;
+        }
+        return false;
+    }
+
+    private boolean isMultipleOf(double base, double value) {
+        if (base == 0.0) {
+            return Math.abs(value) <= 1.0E-10;
+        }
+        double ratio = value / base;
+        return Math.abs(ratio - (double) Math.round(ratio)) <= 1.0E-10;
+    }
+
+    private float wrapDegrees(float degrees) {
+        while (degrees > 180.0f) {
+            degrees -= 360.0f;
+        }
+        while (degrees < -180.0f) {
+            degrees += 360.0f;
+        }
+        return degrees;
+    }
+
+    private void enqueueIntermediateSlots(int fromSlot, int toSlot) {
+        int step = fromSlot > toSlot ? -1 : 1;
+        for (int slot = fromSlot + step; slot != toSlot; slot += step) {
+            if (slot < 0 || slot > 8) continue;
+            if (this.pendingSlots.size() >= MAX_PENDING_SLOTS) break;
+            this.pendingSlots.addLast(slot);
+        }
+        if (this.pendingSlots.size() < MAX_PENDING_SLOTS) {
+            this.pendingSlots.addLast(toSlot);
+        }
+        this.log("FastSwitch: queued " + this.pendingSlots.size() + " slot packets");
+    }
+
+    private boolean isWrapAroundSlot(int fromSlot, int toSlot) {
+        return fromSlot == 0 && toSlot == 8 || fromSlot == 8 && toSlot == 0;
+    }
+}
+

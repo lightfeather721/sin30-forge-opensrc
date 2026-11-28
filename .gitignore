@@ -1,0 +1,53 @@
+# eclipse
+bin
+*.launch
+.settings
+.metadata
+.classpath
+.project
+
+# idea
+out
+*.ipr
+*.iws
+*.iml
+.idea
+
+# gradle
+build
+.gradle
+
+# other
+eclipse
+run
+
+# Files from Forge MDK
+forge*changelog.txt
+
+# Native DLL build artifacts (CMake out-of-source build + staged jar)
+native/build/
+native/sin30°.jar
+# Generated at build time by ext.obfuscateJar (holds the obfuscated bridge FQCN)
+native/dll/src/generated_names.h
+changes/
+
+# Claude worktrees
+.claude/worktrees/
+.claude/
+/bash.exe.stackdump
+logs/
+.dependencies/
+.workbuddy/
+
+# Local scratch, agent state, and crash dumps
+.tmp/
+.codex/
+hs_err_pid*.log
+
+# Code signing material produced by tools/Sign-Sin30.ps1 (never commit private keys)
+tools/certs/*.pfx
+tools/certs/*.pvk
+tools/certs/*.key
+# ZKM output logs (they contain plaintext class names)
+ChangeLog.txt
+ZKM_log.txt

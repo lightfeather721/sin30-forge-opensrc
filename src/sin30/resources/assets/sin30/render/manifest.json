@@ -1,0 +1,1010 @@
+{
+    "files":  [
+                  {
+                      "upstream":  "assets/minecraft/shaders/post/antialias.json",
+                      "path":  "shaders/post/antialias.json",
+                      "sha256":  "06654a23a54297d9b4117743d97ad4ba5da2f539198d29e7d383eba870556183",
+                      "portedSha256":  "4297e4f9b2526dc2ddf242f9eea46e87085696fed36ffffa6d600af0bb1e06d7"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/post/art.json",
+                      "path":  "shaders/post/art.json",
+                      "sha256":  "d5ba09951967b83ba0591a05da7882e452f909e52cdbda16a8da535c6d02f5b3",
+                      "portedSha256":  "e453cc029b63d9b226551e25b94b3d1c309b46ff3f4b3f592589423b99452066"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/post/bits.json",
+                      "path":  "shaders/post/bits.json",
+                      "sha256":  "f594759ca9b974243a280a2ff6ae0e30300d9f632461d60d198e694ee47d2df9",
+                      "portedSha256":  "d8a8e093c331449840ef22f5382ba8fc1362ba001f5b768ead472237664eed28"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/post/blobs.json",
+                      "path":  "shaders/post/blobs.json",
+                      "sha256":  "4ca292366cbf03361587170f46036d385f9e21381a1b53a21af9eb7728c3ada5",
+                      "portedSha256":  "56a6fd82efceddd8461ef977352d06a7220f3a7dee2c68ec0eb0c7c8fe2581ea"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/post/blobs2.json",
+                      "path":  "shaders/post/blobs2.json",
+                      "sha256":  "ea1e56c4e761361937fcbc4c648b968597ec10ba481f0a3e620066a6bb4b0c55",
+                      "portedSha256":  "18baf1aba7f634232001f0a53f4cf191daa5c5246e83e01a5c9e43b423aee97f"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/post/blur.json",
+                      "path":  "shaders/post/blur.json",
+                      "sha256":  "795cc83c16e94bbfff33e84aec80d51b1a6895446bd9009b1539fcba0f2418c1",
+                      "portedSha256":  "3d3a6eacaf36f482858ce64822678053a7d4c90e66c188395bc003bba906ed44"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/post/bumpy.json",
+                      "path":  "shaders/post/bumpy.json",
+                      "sha256":  "4cdb88ecc0945acc3e0ac4b7f68cffaadf5e962cf75334d8449d52c9cb68741f",
+                      "portedSha256":  "bd6b14ee60fb13388874b6f2eed69490f8e7462b29444ae63dc75a79b87ef878"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/post/color_convolve.json",
+                      "path":  "shaders/post/color_convolve.json",
+                      "sha256":  "90a316031a727eee559cd52093620a6412402c0ee760802eb9a5ecf55b8c6c1d",
+                      "portedSha256":  "234bd9e2757de6d20883c048da56146ecf93323372978bc67619d5dec4871bfd"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/post/creeper.json",
+                      "path":  "shaders/post/creeper.json",
+                      "sha256":  "2f711e4535eb638f80ad951c37280170b9e6ca01b17dad51cff73e365018094b",
+                      "portedSha256":  "699be4ec308ad59f6fa7e8847bd77ef69eaf6cce6a27bc19d8fc61dd53b23a0f"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/post/deconverge.json",
+                      "path":  "shaders/post/deconverge.json",
+                      "sha256":  "e45c7389edf964f6e67c38000caddda60720f8a0b95c2abfb6398fae03e7589b",
+                      "portedSha256":  "e0a95913055f51930a061ba5f6c997e91735160ee9393bfb76b09a727dc09e6f"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/post/desaturate.json",
+                      "path":  "shaders/post/desaturate.json",
+                      "sha256":  "7483f99647f3cb15d08f8331054b3c6e9602928f9cd541e240074672d8dc823c",
+                      "portedSha256":  "9e877673c535e2fd96b920cbc590e72d1e3b0e7f8111176e0335df786bd3ac55"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/post/entity_outline.json",
+                      "path":  "shaders/post/entity_outline.json",
+                      "sha256":  "9e7b68bd542b30c733331cf150a6d873615c81525e860bfaadd05946b6447286",
+                      "portedSha256":  "f4ec7b5a62f2ff6c0eab4bbe04377ff4d12c0caff6f291a6a8e43c064a0b3347"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/post/flip.json",
+                      "path":  "shaders/post/flip.json",
+                      "sha256":  "9218e8018913f23bd1f0928dbdcccf710b4118694378e901353f958388de5226",
+                      "portedSha256":  "1d0296b2867bf726d18612f64143490682f1c6f3747ce6e10c9c198d2c620c80"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/post/fxaa.json",
+                      "path":  "shaders/post/fxaa.json",
+                      "sha256":  "028e303cf84a9e9b1386afc24b46d4f0a0b212d73f4ffc101bca94d9c73fcdaa",
+                      "portedSha256":  "9c66883567efd2db8e579bf04006aa147ce328d894f6d1253d1fa2c2be6f244a"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/post/fxaa_of_2x.json",
+                      "path":  "shaders/post/fxaa_of_2x.json",
+                      "sha256":  "f8c53d71b236e27f3be9460d9a9f9b83102a35d63d51d089800ff72ffdbbbab3",
+                      "portedSha256":  "631831b748f7415a55a64f6cdc2183a94521033b2e2a1635df8f02d70e89bea1"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/post/fxaa_of_4x.json",
+                      "path":  "shaders/post/fxaa_of_4x.json",
+                      "sha256":  "90125b22836944de85049fa085e50aa7297b9a3e8eea8dbc5ec1cb381a4af13b",
+                      "portedSha256":  "d008bc23404e83662914aec9db8da167cbf5136c44c217e5485718909a56210f"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/post/green.json",
+                      "path":  "shaders/post/green.json",
+                      "sha256":  "1d5bf9f446cfb4dd70bbdd1b578a5fa14676f890151749c5f148cc0383363cb1",
+                      "portedSha256":  "f1b2a2fc16e6e52bd3a0344ebb7009df79a6b71315634e6acddaad2f450cfced"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/post/invert.json",
+                      "path":  "shaders/post/invert.json",
+                      "sha256":  "322e3a95359e85c7e291f225ceebe55852c983600e32a251130bd4b3a1f7f4dc",
+                      "portedSha256":  "f2a379a5f4ed750a8bd2136b20b33223f573d3d8c351de7ccf9eef1bd87bb047"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/post/notch.json",
+                      "path":  "shaders/post/notch.json",
+                      "sha256":  "859c299e45dfb777d9b2366981b8677064c06a7d67a541b5a5fcd32eff1cffa3",
+                      "portedSha256":  "78f52de8f21013d6674742216d4c3734485a7f8939d8f298ac2dc0e07e0bca3f"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/post/ntsc.json",
+                      "path":  "shaders/post/ntsc.json",
+                      "sha256":  "a8a96d080f4c5cfac4d62ef413ff6e5e7da5d370bb177a3097dbc88daaf1c90f",
+                      "portedSha256":  "eabc984b7cde99845e03a9c04b2551b53733388959cc5c319f37a3982c4dcad2"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/post/sin30_glow_fill.json",
+                      "path":  "shaders/post/sin30_glow_fill.json",
+                      "sha256":  "433d1765acbd760e7c5f3100387f86ea19704b08f9db9b58a3b5b60e5d28593a",
+                      "portedSha256":  "c8e5671f48142fc72b322edd874846ed6897d1560f637c85a25b5f5be2ace99a"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/post/sin30_glow_outline.json",
+                      "path":  "shaders/post/sin30_glow_outline.json",
+                      "sha256":  "ede4d3e927b5457d85b400d0f3723b9210fdc5965cb63c67f6982ef99f9c16be",
+                      "portedSha256":  "8716465f6674c54662287b435f56dce921f51bd18b023b814184331e38c21dac"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/post/outline.json",
+                      "path":  "shaders/post/outline.json",
+                      "sha256":  "475928aa039c8a00fa8f21e3daef5f0d9174da04ed2649ed03ebf788634e9bf3",
+                      "portedSha256":  "c0e1bf5b972cd185cf465489d371f1c2aafb198571bd106568b85ae050f32b1d"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/post/pencil.json",
+                      "path":  "shaders/post/pencil.json",
+                      "sha256":  "15e4ed95b316c0834906e3057f437050bbfa31cd6bb569d6f1e93f698790c001",
+                      "portedSha256":  "26569dc5d45975751a11449762faa2ee6ca2ded977c64d04d9e63ea63155cd60"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/post/phosphor.json",
+                      "path":  "shaders/post/phosphor.json",
+                      "sha256":  "785a209afe8a8a7163ab2c42654195bf89be037a21f764d3374b89293703d975",
+                      "portedSha256":  "4ba8ca234d6f3c27753378d6ea049767db016a69283426a28fb1969985f80379"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/post/scan_pincushion.json",
+                      "path":  "shaders/post/scan_pincushion.json",
+                      "sha256":  "b5326ed4238178964aad74447444f46690e509e49e8a34fa17e1dfedc26770ab",
+                      "portedSha256":  "02a68cf7e69524e4af869305d13eb18fc1c2fb8f9b7c2ef5ecc6e26ddb4d12d6"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/post/sobel.json",
+                      "path":  "shaders/post/sobel.json",
+                      "sha256":  "2e2c59145d7b30ebf0685253d977eefd2fff4c33a2467e14a1e9ed240fc549cc",
+                      "portedSha256":  "eb4645281ebf9295865958a3087bb46830e55ec978894eefa2d10c8982cb5b53"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/post/spider.json",
+                      "path":  "shaders/post/spider.json",
+                      "sha256":  "cb069bad0141340d072631c27a5df50442fc76b9ac27fbb885903f1eb4b80dbb",
+                      "portedSha256":  "fdde6be194748853dfa9d1adbe90f7cb38dd7b7e197d49aa350407c5bba43352"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/post/wobble.json",
+                      "path":  "shaders/post/wobble.json",
+                      "sha256":  "4e28fe098a849b21b5d912157b493d34239ae4c396875b9df463de3e8c105f3f",
+                      "portedSha256":  "4628fc592f9d08b48abaef376460aa304b042974721f1f4639b75833353056b3"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/antialias.fsh",
+                      "path":  "shaders/program/antialias.fsh",
+                      "sha256":  "83bec883cacb7866f6f69967d67e009bd967c0a03c99cf3da81da66d5d92abc4",
+                      "portedSha256":  "bdd41758f8b198d16985a9fe7577536ad057b07fdf9615c9098b259c20fe3ec1"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/antialias.json",
+                      "path":  "shaders/program/antialias.json",
+                      "sha256":  "d23ac7bade7c3c69598f4ab332da2fcfd4755c7f8c51852aba19567f9dc309fc",
+                      "portedSha256":  "69ee3dc708ae25c2ce2b1730c812c734cfef583453f86aef936111ebf22ada4f"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/bits.fsh",
+                      "path":  "shaders/program/bits.fsh",
+                      "sha256":  "b0485fc9bff315d41dd994629cd82e95a97b55a0fd6f218f990ea3b526683b72",
+                      "portedSha256":  "bdfcc2eb48eee3f375dfaacea72f36db7509e58a51d133deb9290bceb78ad80a"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/bits.json",
+                      "path":  "shaders/program/bits.json",
+                      "sha256":  "74b2af94ddf6fc4475b0610871a85876332d30c4c85a9c587643520e0d40d953",
+                      "portedSha256":  "713c8dcd7be12f0e680835ed8cf5fb2680b9ac4e99c4dbd0fb6cbfe335e7dc66"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/blit.fsh",
+                      "path":  "shaders/program/blit.fsh",
+                      "sha256":  "9dd20d81362e583760f4f31f3cf10b7748fbd2263adae5ca0a63a5d802c08d42",
+                      "portedSha256":  "3d2050f451bcafe51d1e42d5e96967c99ee417302b216ebca291571896a25ba1"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/blit.json",
+                      "path":  "shaders/program/blit.json",
+                      "sha256":  "699a33dc01597a4d4bde0ac9d22e9f0d36cdf77436a461604136fff106878102",
+                      "portedSha256":  "d1a943e9db1643e8f52af3768656a47f4e96ff5967907728b8e7780ac5e43e30"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/blit.vsh",
+                      "path":  "shaders/program/blit.vsh",
+                      "sha256":  "a0b051dcc203ff4640b50b226e259c326ece72708f766cf895fde0fcbd44ae37",
+                      "portedSha256":  "648b585bfe629fa398cef7ee0bd8edac22a62ab4faf478f2ce601fe75beef497"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/blobs.fsh",
+                      "path":  "shaders/program/blobs.fsh",
+                      "sha256":  "c1f07c6efbfae1c2ae314f44e4e6a086d03df7554dbcb69f6d213040863d012f",
+                      "portedSha256":  "3621c72eeaeb1d3fcf094e47776884338d8d9b2e18dedebbee60704823ce5d9b"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/blobs.json",
+                      "path":  "shaders/program/blobs.json",
+                      "sha256":  "df3c51815e152d74e9cb6dae0e3dafc36a8cd71ee32934e64f6c8bd9e78daf0d",
+                      "portedSha256":  "9e2ade996695ebc7b0e976b68b5a9f39ed72f545495e1c19b99dbc4be82f36d3"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/blobs.vsh",
+                      "path":  "shaders/program/blobs.vsh",
+                      "sha256":  "e93e7ac66cc64f0c26108ecc4ed4038943841bae7afb8d0429028cf35c7dfd91",
+                      "portedSha256":  "c9d24bcfcab06b69c48c91ad4555a109d2d61a9d4af51086e5dd5428683b5187"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/blobs2.fsh",
+                      "path":  "shaders/program/blobs2.fsh",
+                      "sha256":  "71a9df7150fcae128af9ec40f39c52fe1274fc0d126e2a4b1ec911a6fb579fcf",
+                      "portedSha256":  "d0a014fe5581c4d5a99134a77efa804ccb75be776bb75d2e03b89c4770b25ec6"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/blobs2.json",
+                      "path":  "shaders/program/blobs2.json",
+                      "sha256":  "22743337fccc88ac8af39ac920beb89b1cf971b0329162c4120e627ff687e02c",
+                      "portedSha256":  "68441fbcc4135e06a9dcee892abe577c0cbd8107cd3ce26eacd1d96047c69175"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/blur.fsh",
+                      "path":  "shaders/program/blur.fsh",
+                      "sha256":  "c8199468e0fce909e67ed38e44a2e0980b34b5edd9a974ff1dda5b9d462c9662",
+                      "portedSha256":  "4b522d306708e6ee8599e1d6564d7c8a16ae5ffddb4d273a5ca25d14d8ff0bbc"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/blur.json",
+                      "path":  "shaders/program/blur.json",
+                      "sha256":  "47745ace34856c757e998393ba03da524abc158cce6c1462f7daa4ea49853d67",
+                      "portedSha256":  "e4797fe556ca60e5bd27b3507c5ed7a11549b2bc628211c5f490e95db0dde879"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/bumpy.fsh",
+                      "path":  "shaders/program/bumpy.fsh",
+                      "sha256":  "05b232e215d5663e2ed5a079d045547217d57d02d22fcf3f6fd29451c7162bff",
+                      "portedSha256":  "dd2cbcc0e6e0c318756cfb72ef1b2f79a6f1ee67d370f92ac5b3e95fe6727bb5"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/bumpy.json",
+                      "path":  "shaders/program/bumpy.json",
+                      "sha256":  "ccd7d4502b67a38bf3cac54785ba5283ad8ed0686a433f53f2aa87a8902b9f56",
+                      "portedSha256":  "0177e47801a20c2aeee8e6ec87236fc22fcaae03bbfeeb21c7babd066e60b389"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/bumpy.vsh",
+                      "path":  "shaders/program/bumpy.vsh",
+                      "sha256":  "e93e7ac66cc64f0c26108ecc4ed4038943841bae7afb8d0429028cf35c7dfd91",
+                      "portedSha256":  "c9d24bcfcab06b69c48c91ad4555a109d2d61a9d4af51086e5dd5428683b5187"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/color_convolve.fsh",
+                      "path":  "shaders/program/color_convolve.fsh",
+                      "sha256":  "d6236ea4ec30acac4f91406c5b876d3934aa5949efa705e06c4c69c0c967d552",
+                      "portedSha256":  "456b35d8c147c58ed1f6f95a37565a34daa20477835e8925ef5e906f95ae2a7e"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/color_convolve.json",
+                      "path":  "shaders/program/color_convolve.json",
+                      "sha256":  "7c8b241cb90fe8726f1f99d92b4f8f78fa33122571ac95c1416e63350c494688",
+                      "portedSha256":  "6f2d099b59c9317003c9e8dfaccf84da0c1bc5fcfdc4dbef6f2d77aabd9fe08b"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/deconverge.fsh",
+                      "path":  "shaders/program/deconverge.fsh",
+                      "sha256":  "9a50f907bce149fba393d05debb074c3397ba168c69ef4e8f04b1d5ded9dd6d9",
+                      "portedSha256":  "ec7a2822f578abe224ca0635a7e5aa7c0091b8d457171aa995498ecb9348a84d"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/deconverge.json",
+                      "path":  "shaders/program/deconverge.json",
+                      "sha256":  "0da84d8bc93bb8ab2911a072883a3a333e25c5da718189f20428df359deec117",
+                      "portedSha256":  "0654bbb0b1ff466691a6e4cbe21659d94509a26674041b9e0db0eff8ffd54310"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/downscale.fsh",
+                      "path":  "shaders/program/downscale.fsh",
+                      "sha256":  "3d643ed991131d497c4691cf16e0e20c711d48dd99d7ab11cf77e24f38ea9e25",
+                      "portedSha256":  "c6f44d4b212198717891abb4eebead3a30ded81b9afe0dfe670e9a2d56d9004d"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/downscale.json",
+                      "path":  "shaders/program/downscale.json",
+                      "sha256":  "ab132bad20ed09186cc9dc79e7f017b3f5d1b4ed139f442e21327fc3da18d003",
+                      "portedSha256":  "f96136dc089ef4bf802a4e89800a3c980b699a81aace26aceb5308c9a926585c"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/downscale.vsh",
+                      "path":  "shaders/program/downscale.vsh",
+                      "sha256":  "fc4162ec26821ccb6f8638a626c25783950b47f8f60e72aa6f7b25c300d307b0",
+                      "portedSha256":  "200683aee2a4c82498854fc73d2e2bc2b30f56729b5a3a2b1a8ee56c5087abec"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/entity_outline.json",
+                      "path":  "shaders/program/entity_outline.json",
+                      "sha256":  "811ef40c4f51ee82aa9d2e25a1c8eefa6e065f2d1f7ee08d95cb58a9bda8568b",
+                      "portedSha256":  "6ceff6399a12249c0adb8701a3916208875e168ee561fcfe2fa0d4c863ca6c4a"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/entity_sobel.fsh",
+                      "path":  "shaders/program/entity_sobel.fsh",
+                      "sha256":  "7ce44c14f7bd4e420617117db2ab968dc42fee8b1b739983d272fb7991ca858e",
+                      "portedSha256":  "5b7c1c10d5d5a83b234f6683582a8e34cb62137fc2d920b81d5473fb41e0b009"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/flip.json",
+                      "path":  "shaders/program/flip.json",
+                      "sha256":  "ca598c1b2d157cea09ded0554e8cb3ab010809a477822773ca5101eb1a3b1fab",
+                      "portedSha256":  "3dda54d56a0e2c93b18218506d5eeeb90d9423408fd99c22f7f6215089d41d2e"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/flip.vsh",
+                      "path":  "shaders/program/flip.vsh",
+                      "sha256":  "a0159981a5b72d8c6cb760c480fe0cef7f79de05a6069f23ba8534d49a00786d",
+                      "portedSha256":  "1e89d8716a5b7b221169bfe2cab2bf9bb751724152be9b0acae16f52d100ccd6"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/fxaa.fsh",
+                      "path":  "shaders/program/fxaa.fsh",
+                      "sha256":  "ab7b6498d8f8df135b9ebffc72ce9253afa0fb62706dd4bc4c68d0ff08dd2bff",
+                      "portedSha256":  "6fc572305074bcae154af7bc567a234d40cfe9012b42cebafcfae815d8d045af"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/fxaa.json",
+                      "path":  "shaders/program/fxaa.json",
+                      "sha256":  "2eb49ecaa876ce2b9c8afa1005af5f5ce506820e35ec8c8b706238d06752bb55",
+                      "portedSha256":  "80c36f74a655eff9189d9dd75918e4445ea04f9ae060ee1880714b22e56e469a"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/fxaa.vsh",
+                      "path":  "shaders/program/fxaa.vsh",
+                      "sha256":  "cc3f606aaa2f51184d8458a33866ec852b93b9a8b11370e004dfbd03c10701d8",
+                      "portedSha256":  "43a6cfe7ff1335b99a1b4b5adb374a8a57937a4f9089b49cc1eff783e1a0e33f"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/fxaa_of_2x.fsh",
+                      "path":  "shaders/program/fxaa_of_2x.fsh",
+                      "sha256":  "27362ca01e294dcfdd327784379f38e98c702452d1c0745ead67d61676b62148",
+                      "portedSha256":  "16cf9cf836a40fe36d9787fa992f81c49380e24f36b53fabea41495b5c7bb9be"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/fxaa_of_2x.json",
+                      "path":  "shaders/program/fxaa_of_2x.json",
+                      "sha256":  "806d33cc6a1b5176c50086578466df7d9c34903daa28c8cb8b334e899e158c65",
+                      "portedSha256":  "13ba4a3e521e5c86e7c5f9a89d7f26e007d2faadc4d6bf57bdd1772ccdce838a"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/fxaa_of_2x.vsh",
+                      "path":  "shaders/program/fxaa_of_2x.vsh",
+                      "sha256":  "11b616596ab0d4a5c122c4d677f190fca890a644415de3a9181e17fdd54fb878",
+                      "portedSha256":  "038f4bd1560b864743ee5b5292023dc3866944629370df51615ade2cfe42dc07"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/fxaa_of_4x.fsh",
+                      "path":  "shaders/program/fxaa_of_4x.fsh",
+                      "sha256":  "568aeee47de26737cc0a66914bf5cf6b76bb48a1674b63f2a8576a1155984b65",
+                      "portedSha256":  "9ebc50ed4d52d6ee50f169e4e7c1a029fbdfc906c873d0ac49b8efed7460b71b"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/fxaa_of_4x.json",
+                      "path":  "shaders/program/fxaa_of_4x.json",
+                      "sha256":  "c7ff42ba412ce819ae7be418a19c2d49478baf498ef0e25833550ea669346214",
+                      "portedSha256":  "532801792c0e9f14f06d4a2c0fd4bd028dfe83e733588122d89469efe45a2b27"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/fxaa_of_4x.vsh",
+                      "path":  "shaders/program/fxaa_of_4x.vsh",
+                      "sha256":  "90c30450eb8b3b1692b34fb98bd31acc9ef6af46b493dad2161cc42980a93b72",
+                      "portedSha256":  "c92750387c2923f2946bc58d7457987716a5f0bfaf85d994d67ae50fae81282e"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/invert.fsh",
+                      "path":  "shaders/program/invert.fsh",
+                      "sha256":  "1e9287161f098a05c208ebc60379c68b8990a88c671f060b890f19f704fa1bac",
+                      "portedSha256":  "cd734dc4a72b5162565b7bb22fa1e8587e9de9c5053bf65dd45537001b072f33"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/invert.json",
+                      "path":  "shaders/program/invert.json",
+                      "sha256":  "7479d32fff65cb00fb7913c44da5254b852ab33ae15ff273f8e4994f2879f3aa",
+                      "portedSha256":  "8c96d072ec3e54ef349f186b26bb64bd30f9dbab5438f43ac98b3b05a0068359"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/invert.vsh",
+                      "path":  "shaders/program/invert.vsh",
+                      "sha256":  "e9295c82866d7ea8c15a302f7c7b03c206a4f2917e9757354e74fbbd62569d82",
+                      "portedSha256":  "8fd38bd5208171da39dd17b71a0f8491994f842fb50a797ee162490b6057fe39"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/notch.fsh",
+                      "path":  "shaders/program/notch.fsh",
+                      "sha256":  "34d0b6e39894da382d3e908076ce9d9a844d91f515d3b792b80f73e360ee7721",
+                      "portedSha256":  "d6ab5a4fdd6911cf34b4a1cdf24da737e12b826dd552ab5ce8d8dad2b8103d6c"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/notch.json",
+                      "path":  "shaders/program/notch.json",
+                      "sha256":  "8de231eacc7897d34aa556c58e759cee7d27afe2912bddb3c3feec379d4a36f9",
+                      "portedSha256":  "1155ec2a2697f85a91acc540e14faaa5bd6914b506e1cd9ee3f01d29a7726772"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/ntsc_decode.fsh",
+                      "path":  "shaders/program/ntsc_decode.fsh",
+                      "sha256":  "429f19b7b09974b34f0a85e4cea20116ca076abbdae7188eda4bb169dc97ce9b",
+                      "portedSha256":  "c0b6d40513609a79d1f359388de4cff195a0e264215db6c7a12d5cc64d81ebac"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/ntsc_decode.json",
+                      "path":  "shaders/program/ntsc_decode.json",
+                      "sha256":  "a013d92473bcb2d6e17d2bcdd37b46ad47b1fc113bc43bc0bfb74ec524053891",
+                      "portedSha256":  "4fa32c994b12923c6ee42dcf394461fcf78cb744fb8b32d59ff4760d9aa6dee3"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/ntsc_encode.fsh",
+                      "path":  "shaders/program/ntsc_encode.fsh",
+                      "sha256":  "c83c46d2869be29b1513ce2d27f2b7746098d9b8709540f74ccaa78f57dcaa7a",
+                      "portedSha256":  "ab245667ab30f169735a131ea705fbe4e65c275969cd216feea31f107e801015"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/ntsc_encode.json",
+                      "path":  "shaders/program/ntsc_encode.json",
+                      "sha256":  "e117e08edd8c69c056715ab794e2bd6ab55cbb8f368fd9af0eaa0321292a527b",
+                      "portedSha256":  "2459f1451fd3a7cfb11550f88c393333065fad8f957c1d09733ae3cc9f77b0ce"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/sin30_glow_blur.fsh",
+                      "path":  "shaders/program/sin30_glow_blur.fsh",
+                      "sha256":  "a19a111883ae6426cfabd0791dda45d1f59593c15215c48208e1b99b2b62b4e5",
+                      "portedSha256":  "d169ca024846edba32aec3bfb1a932aeabbcdd1e73f2e172360798a6867e2965"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/sin30_glow_blur.json",
+                      "path":  "shaders/program/sin30_glow_blur.json",
+                      "sha256":  "e4ceab84c9cecf8bb1a641813fd5f2705815c17b06e598f0c5943dae985f932e",
+                      "portedSha256":  "69b1f6dc08b96329529f9c65100c78b8a0b3b0b0df3aaf1bf984b11642b331ad"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/sin30_glow_composite.fsh",
+                      "path":  "shaders/program/sin30_glow_composite.fsh",
+                      "sha256":  "ec1b842f2add0816d79aab8535b091b676ad9c25ab4b2844476f4d60236fb265",
+                      "portedSha256":  "186d7d57b105896c6115dd9a400ae3690aec5155b1b19b5cb2152fb7af7197a2"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/sin30_glow_composite.json",
+                      "path":  "shaders/program/sin30_glow_composite.json",
+                      "sha256":  "a051a79b9d19462f1e08e13e4e59318e25cfda75ca9a6afa607a57782ec4cc34",
+                      "portedSha256":  "353f9ca7daf6b58ddeaccd9339e86e22bbef4b565e7afd495d781634a981f46f"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/sin30_glow_liquid_metal.fsh",
+                      "path":  "shaders/program/sin30_glow_liquid_metal.fsh",
+                      "sha256":  "5f296f687d881cf4a315195b281c087f5c9cb0d96065941df4e6e1d06157ee75",
+                      "portedSha256":  "ebd4d79e110032f8e675ad7ef88df14fad2f752df30050f53d6cc1b57fa3505f"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/sin30_glow_liquid_metal.json",
+                      "path":  "shaders/program/sin30_glow_liquid_metal.json",
+                      "sha256":  "820c924fb5b1d66a06a4264d658a79182790f1e98fab4bc3577c63bdc4a71522",
+                      "portedSha256":  "1ee9c0f1ba72c0cb81d08a8e953fdc037ede8f237d44325edba1ed0571089f26"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/outline.fsh",
+                      "path":  "shaders/program/outline.fsh",
+                      "sha256":  "1e770affdd08f33d6ec4098cef4c1a0c264d3148c836f4c7a974973757efe5f7",
+                      "portedSha256":  "a6d5721c1f291203e695f461141ac9717876488bc7c30bb0ffd856404aff8758"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/outline.json",
+                      "path":  "shaders/program/outline.json",
+                      "sha256":  "594daf077feafaeccba076c270c914a18afa0ac3d4ed3266fec4506a4da88fc2",
+                      "portedSha256":  "8cd25bdb701769f92ff589c20168322d8e9f70e9f251ca4d8709a5ed0a438b10"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/outline_combine.fsh",
+                      "path":  "shaders/program/outline_combine.fsh",
+                      "sha256":  "0853cff1c104956b02579944a94a0fa231696e4501bd371c740274f707c96e35",
+                      "portedSha256":  "e36a63fd5fad149aeb56fae096350e2c125e1ff0f4c09709bb7642a6af7d01c8"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/outline_combine.json",
+                      "path":  "shaders/program/outline_combine.json",
+                      "sha256":  "53c582c1ecd70f05182481d7976e2acfc12adea359c3102afb4d52d9a2effc0b",
+                      "portedSha256":  "80e145cc59beeea0a91b2ba6835b965efcaf37bc9986ede44583d87855652b1a"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/outline_soft.fsh",
+                      "path":  "shaders/program/outline_soft.fsh",
+                      "sha256":  "98680e67aa25e6e4dc2532f8b410ee5999aeb6ce6ca97307ebefceba7d0f0c82",
+                      "portedSha256":  "dd909cb40b0e091990af66103c3295b056fadf7a4f01344ddc2af83cf7834cb7"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/outline_soft.json",
+                      "path":  "shaders/program/outline_soft.json",
+                      "sha256":  "64378106e08e225ab261c848546e41af187108cda0b905dcfff23fce8d385fd9",
+                      "portedSha256":  "88e398b6d71f6054a4505aa80e567a41827807ebd235fb91fcdaac54b0c773af"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/outline_watercolor.fsh",
+                      "path":  "shaders/program/outline_watercolor.fsh",
+                      "sha256":  "a85782b172532a4ef51d62efc9d9b0c19e4e9021ec4a41dc289bd7403a2b6c8f",
+                      "portedSha256":  "db2c1f370e27de4dd32200651f56a57901d9c9b71ae7a269eedfa02c621ae405"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/outline_watercolor.json",
+                      "path":  "shaders/program/outline_watercolor.json",
+                      "sha256":  "65be1116dac480c3b2c6e01751d6f66c33162d3767bc75659245d7141c0629fc",
+                      "portedSha256":  "b9b1d7692aac853d71cf24db04c752bfbc938e28cedfea55572f098250148975"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/overlay.fsh",
+                      "path":  "shaders/program/overlay.fsh",
+                      "sha256":  "91591826c6563e421f0191d924c3d2dd03c15158c144bf86422ebfa497b15d8a",
+                      "portedSha256":  "edb9afe214a9db33bec249234082b1de25a5b3eaed81e1159074bf471af6098d"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/overlay.json",
+                      "path":  "shaders/program/overlay.json",
+                      "sha256":  "09e6c0e4158bd386dc1a9ff7e69f5b70529e807d74b925af668c24db8b1fe861",
+                      "portedSha256":  "8589bcb1250cd96a9cb19c6cc04e57fe15a9eca0d86f17430bfb4f22bee051e3"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/phosphor.fsh",
+                      "path":  "shaders/program/phosphor.fsh",
+                      "sha256":  "8c0e892996d3742c83bd46cf596a4c3d952eb93cd69fd03b314c72b8b76b7c8d",
+                      "portedSha256":  "f42397919c4968bc2a0783917ff1a4e5e6ddae6be64457f15bdc0f517eebbed5"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/phosphor.json",
+                      "path":  "shaders/program/phosphor.json",
+                      "sha256":  "ff0423b87830550e8831667c628b596ab141100780aaec3083009050aa2b065c",
+                      "portedSha256":  "0565281996fa422b86717de411c7f3c3a0d338e2e623fae38c22043b431d76dd"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/rotscale.vsh",
+                      "path":  "shaders/program/rotscale.vsh",
+                      "sha256":  "b12f2eee1959bb0fcf5abe7d0892ac083e61d42662835b51b6a2fe1ae90fa050",
+                      "portedSha256":  "a998e1c93f24b3f122f1f877273b7664f6182956c1c3785cdfbcf39cea45f947"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/scan_pincushion.fsh",
+                      "path":  "shaders/program/scan_pincushion.fsh",
+                      "sha256":  "cc112231b9fd02535481ae53160557e984aa774827d42bfb39b115b095e1fffa",
+                      "portedSha256":  "5fd3e7ab5d8df42112c6252cef5fe93f5d41968dbbce5e8d8c0c0f8e73fad15b"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/scan_pincushion.json",
+                      "path":  "shaders/program/scan_pincushion.json",
+                      "sha256":  "870716cdd550b0cbfc3b9827066e9e55aa6065eca6ce2e7b34e46a0c52a778fd",
+                      "portedSha256":  "7f0eddffd3f2e90b96fd07c15f2b77519cdaf8dcf41ac7924b0c2b86af8ed7a2"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/sobel.fsh",
+                      "path":  "shaders/program/sobel.fsh",
+                      "sha256":  "c13f9624e4c9ddbd77cb7c0f61e7333210d78c4747e824ecafe462d1d42abb0c",
+                      "portedSha256":  "c6d6e9796265c2b5f5ed6d93389a2949b3913821d634b5c6c744340f37aa8158"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/sobel.json",
+                      "path":  "shaders/program/sobel.json",
+                      "sha256":  "c57f2315a6e6a1d65e370790d2a16fb7ad209322325438767d2d3251c38e593a",
+                      "portedSha256":  "0fff8555f63e450fb7317b951b0023d4f5cbca33e23ce993988daaf92f823fb5"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/sobel.vsh",
+                      "path":  "shaders/program/sobel.vsh",
+                      "sha256":  "60b7661feb6305f7bb72a7055493b36cf64290f9b43c8207d451fd1ec7214705",
+                      "portedSha256":  "4e4cc37fbc32e96764da131cecca38f3d3505196fdd11942347d14218f1d38a2"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/spider.json",
+                      "path":  "shaders/program/spider.json",
+                      "sha256":  "f245037186e1a9b753dfc1a7c06884c7978f71ddef8db68637ae0bf3960586ce",
+                      "portedSha256":  "c5949d25d9f6ab488570669009214f25b38d47b3258e14cfbc392ae30d536aba"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/spiderclip.fsh",
+                      "path":  "shaders/program/spiderclip.fsh",
+                      "sha256":  "4a44d63494833d487b8088976b20bdcd26ce872623d0904f026556995057f2b0",
+                      "portedSha256":  "a2be1bf90ab278f7a2a3aa1026bb90379282321489e62bfb919a48f386818873"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/wobble.fsh",
+                      "path":  "shaders/program/wobble.fsh",
+                      "sha256":  "f400ed889c0a96c62a98b77a59561348a9eb6558bdb046e4b0156b53dc1765e0",
+                      "portedSha256":  "b6afaf635ba287dc95f122eef787db8717158153efb36dc9a1adb5e1fa68c6b6"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/shaders/program/wobble.json",
+                      "path":  "shaders/program/wobble.json",
+                      "sha256":  "6821fa97dc03c4995ad648c5abc9a7bbc168245ab75d088f05d2f2477f5b1996",
+                      "portedSha256":  "c1c9174417a29d67e09929c19d802c27893f9de0dd15e76b62d8a4180429a5df"
+                  },
+                  {
+                      "upstream":  "assets/minecraft/textures/effect/dither.png",
+                      "path":  "textures/effect/dither.png",
+                      "sha256":  "586d42925c99467318a6673b77c3ae3bbff580e987165fc7390998e1e578e43e",
+                      "portedSha256":  "586d42925c99467318a6673b77c3ae3bbff580e987165fc7390998e1e578e43e"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/box_blur.fsh",
+                      "path":  "shaders/core/box_blur.fsh",
+                      "sha256":  "4dc6280b7faed7774dd82901c46e0996250bed27bcf0f08abd948f9603572aa9",
+                      "portedSha256":  "19c0a2714fbc9a3b9a1da85867dd90d90861039c167efd81dde70efe278b64d2"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/box_blur.vsh",
+                      "path":  "shaders/core/box_blur.vsh",
+                      "sha256":  "e7cd9ce75c2216df23b20687714015c5eec72f805c3867a895f878cbab95ebee",
+                      "portedSha256":  "d286cdb7746542e5c581317d7030f5d297ecfeab45ede3debbd961b51a7b6b35"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/sin30_ambience.fsh",
+                      "path":  "shaders/core/sin30_ambience.fsh",
+                      "sha256":  "b8c67ba53e2aef37a6d1470147dfb0fb2e9342bf4b8823d3216e1a36365b86ed",
+                      "portedSha256":  "9aa56732acb215e4c4b4e5808ea9fc2605da4000d03573b1da3aecedd95a150d"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/sin30_ambience.vsh",
+                      "path":  "shaders/core/sin30_ambience.vsh",
+                      "sha256":  "ba03d496bcf95abbac651ebb270810df9c863fc55f67c01f7df9ea4f302ca800",
+                      "portedSha256":  "0b14eb4722435ef4377a4dca0c169233ba490785cfaed4bf346e612f335aeb98"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/sin30_block_glint.fsh",
+                      "path":  "shaders/core/sin30_block_glint.fsh",
+                      "sha256":  "dd0fcfe127f15a0faa8d9a19297f9344ca1f2ac0bc89926bb28d3aab2e86dfc5",
+                      "portedSha256":  "93bbf7879086112e255944645c9d389d577ec5d234f1af54616b7abcb8464451"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/sin30_block_glint.vsh",
+                      "path":  "shaders/core/sin30_block_glint.vsh",
+                      "sha256":  "4a770e532899dbadc1c39d7b26f8a09d68ca5b4cddac37d6db2fdce44cc54c4c",
+                      "portedSha256":  "5810c9a38214ac69c0aa9c82bb670583eafcca9a105714d82e030fb7b9bf2984"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/sin30_chams.fsh",
+                      "path":  "shaders/core/sin30_chams.fsh",
+                      "sha256":  "94e3c07c5003070412262cb0c9d43a18d3d2c2fa7a32913d58340add9b64e45e",
+                      "portedSha256":  "d4877ef2917f5f62a95c4bd3a761099797eaac937dd075fb3dc51441c9f3a090"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/sin30_chams.vsh",
+                      "path":  "shaders/core/sin30_chams.vsh",
+                      "sha256":  "5c66cc9cf340e8b9c77de52ce007f5c3d158c85a26fa86e6d77761a2840a1063",
+                      "portedSha256":  "f33b0bcbad2f91f2cf9593edca6047db158cda81f40b03c6a4bf42125b8c8b74"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/sin30_clouds.fsh",
+                      "path":  "shaders/core/sin30_clouds.fsh",
+                      "sha256":  "1389ff0ed7378aad987ab67f720953bea96f28a1a01f447a74eb851c774ceb99",
+                      "portedSha256":  "2f017887320633603e902df29af2d8d2dfff67e7b13370815c1691310cf0bf48"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/sin30_clouds.vsh",
+                      "path":  "shaders/core/sin30_clouds.vsh",
+                      "sha256":  "e7cd9ce75c2216df23b20687714015c5eec72f805c3867a895f878cbab95ebee",
+                      "portedSha256":  "d286cdb7746542e5c581317d7030f5d297ecfeab45ede3debbd961b51a7b6b35"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/sin30_fog_composite.fsh",
+                      "path":  "shaders/core/sin30_fog_composite.fsh",
+                      "sha256":  "55e7797fc46732fcb741fc3ea1a6a72617f0e958aa5b269b1eebd526775e1339",
+                      "portedSha256":  "c4e0f48faceda8e0f2e0ab601bb090634d92261035447a1701f1f85f6a5ce3bd"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/sin30_fog_composite.vsh",
+                      "path":  "shaders/core/sin30_fog_composite.vsh",
+                      "sha256":  "ba03d496bcf95abbac651ebb270810df9c863fc55f67c01f7df9ea4f302ca800",
+                      "portedSha256":  "0b14eb4722435ef4377a4dca0c169233ba490785cfaed4bf346e612f335aeb98"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/sin30_fog_down.fsh",
+                      "path":  "shaders/core/sin30_fog_down.fsh",
+                      "sha256":  "e06de29121b75a3d39ebe21fb85ac0e9f136fcbd5accc01bffc9b50c86e5a8fd",
+                      "portedSha256":  "af5f4eb2c6314f115b7ade4af83b753ad2e27d0264ca159d927a196a27f51885"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/sin30_fog_down.vsh",
+                      "path":  "shaders/core/sin30_fog_down.vsh",
+                      "sha256":  "ba03d496bcf95abbac651ebb270810df9c863fc55f67c01f7df9ea4f302ca800",
+                      "portedSha256":  "0b14eb4722435ef4377a4dca0c169233ba490785cfaed4bf346e612f335aeb98"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/sin30_fog_up.fsh",
+                      "path":  "shaders/core/sin30_fog_up.fsh",
+                      "sha256":  "ff4a53542930103e5d0e401b665bcedc16028e9d23bc48a844a2ffa0a48abe75",
+                      "portedSha256":  "e2c3db221ecc6cafe5ed21a849af88868bc41022eb83d97e5108f3e9c7a63b4c"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/sin30_fog_up.vsh",
+                      "path":  "shaders/core/sin30_fog_up.vsh",
+                      "sha256":  "ba03d496bcf95abbac651ebb270810df9c863fc55f67c01f7df9ea4f302ca800",
+                      "portedSha256":  "0b14eb4722435ef4377a4dca0c169233ba490785cfaed4bf346e612f335aeb98"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/sin30_frost.fsh",
+                      "path":  "shaders/core/sin30_frost.fsh",
+                      "sha256":  "f3fd096520418d31970f4d54e751e42867d0dcc64549408a8444e5b55dd5df2b",
+                      "portedSha256":  "e368f4837e1d4b9110fdf8f04f71efe6ff5378f127addb967d7d8024d9bdac57"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/sin30_frost.vsh",
+                      "path":  "shaders/core/sin30_frost.vsh",
+                      "sha256":  "39f24e16cbf954532bf10776beb6db3e0be3a1fac187ba2a1d91cc7c8e09444d",
+                      "portedSha256":  "b984c07f1fad03f0619887d57a574df04933d86362aed67b50853179af3c3371"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/sin30_hand_aurora.fsh",
+                      "path":  "shaders/core/sin30_hand_aurora.fsh",
+                      "sha256":  "86a65683d236ab5f7681969d228ab5840163fd13354e95bc39f963e98e98725e",
+                      "portedSha256":  "dc861b0a722f4d7aad2c9c631b8431d5a98c68080ceac22ffc3c76d5fe1c53a6"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/sin30_hand_blit.fsh",
+                      "path":  "shaders/core/sin30_hand_blit.fsh",
+                      "sha256":  "32731e5b83ee4d76777f79947cbc5119660ce26fb99596419b92ca8338d5d341",
+                      "portedSha256":  "dfb112797d7e4e3a85f94e31e141ea196c851df13399103d64c482bbc6310a2d"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/sin30_hand_expand.fsh",
+                      "path":  "shaders/core/sin30_hand_expand.fsh",
+                      "sha256":  "348d36fa89c2fee3e46788b1c81700b630069e67689384dbe77026f5d7ac9181",
+                      "portedSha256":  "97f0a82e2935864d65c53e7ec10e763468ab68a8b7833e1d608bfd2f8b9b0e51"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/sin30_hand_mask.fsh",
+                      "path":  "shaders/core/sin30_hand_mask.fsh",
+                      "sha256":  "0389c11b6d8dcb02b96639eb8aa172e5b5f14032fcb6341d391f868bcee2488e",
+                      "portedSha256":  "ac69fdb0d3ca64fcd18bb791f65cee6fb9a5bc10568873abbab72df88abbe2ed"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/sin30_hand_mask.vsh",
+                      "path":  "shaders/core/sin30_hand_mask.vsh",
+                      "sha256":  "a27a17bee15814c0658fc3882247a184a354230c88feebb019b714f628a2d6b5",
+                      "portedSha256":  "c8c282843c958bc4a241657826fa65050119eac9cbdb2178743209d2c6ffd5e5"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/sin30_hand_smooth.fsh",
+                      "path":  "shaders/core/sin30_hand_smooth.fsh",
+                      "sha256":  "0a0690ab3cf5e857eef1ca196df11c2284394987520841d0f4aa1bd3a0b4bfe9",
+                      "portedSha256":  "d289b561e4d1993abfa14857593b0d173f4a34ee9b1bbd58034a466d5e806cbc"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/sin30_hurt.fsh",
+                      "path":  "shaders/core/sin30_hurt.fsh",
+                      "sha256":  "b77c7e1ab0668f169ee70d71347ea45aca42827f7d37c8043f4cfcce892b2269",
+                      "portedSha256":  "e16f20f5267c3d19f4560204226276f2451f8294db87aefbbb295347c1308b43"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/sin30_jump_glass.fsh",
+                      "path":  "shaders/core/sin30_jump_glass.fsh",
+                      "sha256":  "3f7d14d74f94b9e6727fdfa03e6861f70997a530aa3121a6462dbff3ee99fbc6",
+                      "portedSha256":  "085aa79cda44ce03fcd40c63086bd697d67b3acb4e759ea70759600320756aef"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/sin30_motion_blur.fsh",
+                      "path":  "shaders/core/sin30_motion_blur.fsh",
+                      "sha256":  "70b53e7b4aef287477b99e781af368f031807d02dd47e50da52c8f0ff9e84e3d",
+                      "portedSha256":  "cc6dca85edeff3c4d6083692d661f4a16c5e0a586a571e46be2156bb7204b466"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/sin30_post.vsh",
+                      "path":  "shaders/core/sin30_post.vsh",
+                      "sha256":  "b3822f9585e78a54cdb83e3df7fd8c8fafadefab8a7c18f1b9c03b69b837d3ae",
+                      "portedSha256":  "b91c90596198bb60083864e7998c13792f6b9ad1bd1a67d561e1b5f4dd87dd32"
+                  },
+                  {
+                      "upstream":  "src/main/java/xyz/daikirai/render/WeaponWispRenderer.java",
+                      "path":  "shaders/core/sin30_orbit.fsh",
+                      "sha256":  "90de2f044a408fd4e6b271181d1b916f8ec72959f6a63ac06062b63165ae56f0",
+                      "portedSha256":  "7e688026f60874de75de737409ac66a04656e112d9a6bb0c0e03ef0e4363681d"
+                  },
+                  {
+                      "upstream":  "src/main/java/xyz/daikirai/render/WeaponWispRenderer.java",
+                      "path":  "textures/orbit/glow.png",
+                      "sha256":  "90de2f044a408fd4e6b271181d1b916f8ec72959f6a63ac06062b63165ae56f0",
+                      "portedSha256":  "d528b3c8b41378c0e60224a630279bb674da394af1f3e6a446f7d45467fffc2f"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/sin30_shape.fsh",
+                      "path":  "shaders/core/sin30_shape.fsh",
+                      "sha256":  "e2034ac751f5dcfdd817f7c6445b9226dcc8c3058ce08598af62ec57382d8e93",
+                      "portedSha256":  "0a94ca115043ff64a49103de4bccea0e943c3e7352e6ed4d68b50174f4a6b39d"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/sin30_shape.vsh",
+                      "path":  "shaders/core/sin30_shape.vsh",
+                      "sha256":  "39f24e16cbf954532bf10776beb6db3e0be3a1fac187ba2a1d91cc7c8e09444d",
+                      "portedSha256":  "b984c07f1fad03f0619887d57a574df04933d86362aed67b50853179af3c3371"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/sin30_sky.fsh",
+                      "path":  "shaders/core/sin30_sky.fsh",
+                      "sha256":  "e1e0b7a1aed7737ae533121006578759fe20027e1f70301796333af41e1d247f",
+                      "portedSha256":  "ffd44a9d35a8cf0556fb9ad87c1b979ce73ae96482a916f239eca73d9aa91f48"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/sin30_sky.vsh",
+                      "path":  "shaders/core/sin30_sky.vsh",
+                      "sha256":  "94fec005fb230d5777519ea8b2b85fd69574a055664dc4945aef7c7c61e0b3e1",
+                      "portedSha256":  "f7a37d6cbf342f4e42af4dbb21e85e62f5bae259e86123fdbe44998647b83065"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/sin30_trail_down.fsh",
+                      "path":  "shaders/core/sin30_trail_down.fsh",
+                      "sha256":  "e93cc6f0f01f844c57bb1e8c8c694277aa1469235a665cdde976b98f3e6ac413",
+                      "portedSha256":  "5f29066f58d5135014ec510108bb22c65f37d41012287c00a0a20aeb9ef154be"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/sin30_trail_mask.fsh",
+                      "path":  "shaders/core/sin30_trail_mask.fsh",
+                      "sha256":  "8771779c58dd3f0396e39ad46dbe379be63117b734d6e0d61c1e30fa3e6fdfbb",
+                      "portedSha256":  "7dd4f7af0c32b842f26c5ff7a6aeaa7b9e28e111eda5d96f2fb99772128cc4a0"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/sin30_trail_near.fsh",
+                      "path":  "shaders/core/sin30_trail_near.fsh",
+                      "sha256":  "c9c2f31f5d1fa6c6ad890a5cc27ebc61f32214d5c9c2718cb6c0b2535bbdb017",
+                      "portedSha256":  "8cccd6809b43bbb60998e8b2d62eaa09e30f4f546fce76173b8b1d1ee687e130"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/sin30_trail_smoke.fsh",
+                      "path":  "shaders/core/sin30_trail_smoke.fsh",
+                      "sha256":  "8d026362f2e5fb3ce1847bbb381d6950c66deb13602c4ce839df5c2998c215f1",
+                      "portedSha256":  "e054500c3517988736cdf61a2e9ba7e505f844a6c9206cb626b8c91d052584eb"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/sin30_trail_step.fsh",
+                      "path":  "shaders/core/sin30_trail_step.fsh",
+                      "sha256":  "10a9132b194f022e0d850d6524532c0809bc3be41998a0cf94768975853c5a07",
+                      "portedSha256":  "0661245c0f2e5a49c5b7a71e11b52525af4336c5d73ba0364330d0395bb14f4e"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/sin30_trail_up.fsh",
+                      "path":  "shaders/core/sin30_trail_up.fsh",
+                      "sha256":  "05fac37cb1c16fe8fd1b1d869e8f5c0ea75e2bbd2f150ca5f85aafb01b137901",
+                      "portedSha256":  "0bc07423b65db66eebac54c9571bb59c7d63c44bc04af7469c3426b41c81a6e7"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/sin30_wings_aurora.fsh",
+                      "path":  "shaders/core/sin30_wings_aurora.fsh",
+                      "sha256":  "c34ebfbeac5658f4c38f35b46472991e48cb2fd2dab758d83ba0b37cfe0d8433",
+                      "portedSha256":  "3606419a988fa96540cc720240c92bac76c25c0fc5c5e0999ccdd13e912591c7"
+                  },
+                  {
+                      "upstream":  "assets/sin30/shaders/core/sin30_wings_aurora.vsh",
+                      "path":  "shaders/core/sin30_wings_aurora.vsh",
+                      "sha256":  "4125a6e3766e5b23ffc55c2a60d54b7298b51fe97b36b42c3746c58b5001733f",
+                      "portedSha256":  "9044f6e38f7e2e6435b9637ff4cfcb4bae1329ea2d94e81c9d2c94ade3570adc"
+                  },
+                  {
+                      "upstream":  "assets/sin30/textures/effect/jump_circle.png",
+                      "path":  "textures/effect/jump_circle.png",
+                      "sha256":  "347e9282f293806340b858e40c440e9117b833c3b2b729dc2ad6c917833eb979",
+                      "portedSha256":  "347e9282f293806340b858e40c440e9117b833c3b2b729dc2ad6c917833eb979"
+                  },
+                  {
+                      "upstream":  "assets/sin30/textures/effect/target_bloom.png",
+                      "path":  "textures/effect/target_bloom.png",
+                      "sha256":  "d235426ae0ac4de3a2168d0c99381020af5dc79619d31ebebd403609cd5f5ada",
+                      "portedSha256":  "d235426ae0ac4de3a2168d0c99381020af5dc79619d31ebebd403609cd5f5ada"
+                  },
+                  {
+                      "upstream":  "assets/sin30/textures/particle/firefly.png",
+                      "path":  "textures/particle/firefly.png",
+                      "sha256":  "a3f1883ceceeab3f39d69b206c796569da7205b7aee3b7267597a51bc44cc99b",
+                      "portedSha256":  "a3f1883ceceeab3f39d69b206c796569da7205b7aee3b7267597a51bc44cc99b"
+                  },
+                  {
+                      "upstream":  "assets/sin30/textures/pointers/chevron.png",
+                      "path":  "textures/pointers/chevron.png",
+                      "sha256":  "ce6341f89fde2eee656c1cd3ffde4ab4d6a8b140e1911938d495871e1262befc",
+                      "portedSha256":  "ce6341f89fde2eee656c1cd3ffde4ab4d6a8b140e1911938d495871e1262befc"
+                  },
+                  {
+                      "upstream":  "assets/sin30/textures/pointers/outline.png",
+                      "path":  "textures/pointers/outline.png",
+                      "sha256":  "4002bdae0b103390e680803b528a360ca997ec3c2c18f3e197852b7024b1b101",
+                      "portedSha256":  "4002bdae0b103390e680803b528a360ca997ec3c2c18f3e197852b7024b1b101"
+                  },
+                  {
+                      "upstream":  "assets/sin30/textures/pointers/solid.png",
+                      "path":  "textures/pointers/solid.png",
+                      "sha256":  "ae9db6e9aeeb2f95dcaf2ca7d8bff30ecf050d7370f58176609e43567601c4fa",
+                      "portedSha256":  "ae9db6e9aeeb2f95dcaf2ca7d8bff30ecf050d7370f58176609e43567601c4fa"
+                  }
+              ],
+    "corePrograms":  {
+                         "box_blur":  "box_blur",
+                         "sin30_ambience":  "sin30_ambience",
+                         "sin30_block_glint":  "sin30_block_glint",
+                         "sin30_chams":  "sin30_chams",
+                         "sin30_clouds":  "sin30_clouds",
+                         "sin30_fog_composite":  "sin30_fog_composite",
+                         "sin30_fog_down":  "sin30_fog_down",
+                         "sin30_fog_up":  "sin30_fog_up",
+                         "sin30_frost":  "sin30_frost",
+                         "sin30_hand_aurora":  "sin30_post",
+                         "sin30_hand_blit":  "sin30_post",
+                         "sin30_hand_expand":  "sin30_post",
+                         "sin30_hand_mask":  "sin30_hand_mask",
+                         "sin30_hand_smooth":  "sin30_post",
+                         "sin30_hurt":  "sin30_post",
+                         "sin30_jump_glass":  "sin30_post",
+                         "sin30_motion_blur":  "sin30_post",
+                         "sin30_orbit":  "sin30_shape",
+                         "sin30_shape":  "sin30_shape",
+                         "sin30_sky":  "sin30_sky",
+                         "sin30_trail_down":  "sin30_post",
+                         "sin30_trail_mask":  "sin30_post",
+                         "sin30_trail_near":  "sin30_post",
+                         "sin30_trail_smoke":  "sin30_post",
+                         "sin30_trail_step":  "sin30_post",
+                         "sin30_trail_up":  "sin30_post",
+                         "sin30_wings_aurora":  "sin30_wings_aurora"
+                     },
+    "postPrograms":  [
+                         "antialias",
+                         "bits",
+                         "blit",
+                         "blobs",
+                         "blobs2",
+                         "blur",
+                         "bumpy",
+                         "color_convolve",
+                         "deconverge",
+                         "downscale",
+                         "entity_outline",
+                         "flip",
+                         "fxaa",
+                         "fxaa_of_2x",
+                         "fxaa_of_4x",
+                         "invert",
+                         "notch",
+                         "ntsc_decode",
+                         "ntsc_encode",
+                         "sin30_glow_blur",
+                         "sin30_glow_composite",
+                         "sin30_glow_liquid_metal",
+                         "outline",
+                         "outline_combine",
+                         "outline_soft",
+                         "outline_watercolor",
+                         "overlay",
+                         "phosphor",
+                         "scan_pincushion",
+                         "sobel",
+                         "spider",
+                         "wobble"
+                     ],
+    "postChains":  [
+                       "antialias",
+                       "art",
+                       "bits",
+                       "blobs",
+                       "blobs2",
+                       "blur",
+                       "bumpy",
+                       "color_convolve",
+                       "creeper",
+                       "deconverge",
+                       "desaturate",
+                       "entity_outline",
+                       "flip",
+                       "fxaa",
+                       "fxaa_of_2x",
+                       "fxaa_of_4x",
+                       "green",
+                       "invert",
+                       "notch",
+                       "ntsc",
+                       "sin30_glow_fill",
+                       "sin30_glow_outline",
+                       "outline",
+                       "pencil",
+                       "phosphor",
+                       "scan_pincushion",
+                       "sobel",
+                       "spider",
+                       "wobble"
+                   ]
+}

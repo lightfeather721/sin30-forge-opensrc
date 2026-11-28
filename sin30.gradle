@@ -1,0 +1,37 @@
+// Active payload sources: the sin30 modules, ClickGUI, HUD and render stack.
+sourceSets {
+    main {
+        java.setSrcDirs(['src/sin30/java'])
+        resources.setSrcDirs(['src/sin30/resources'])
+        resources.setIncludes(['mapping.srg', 'assets/sin30/**'])
+    }
+}
+
+// The source tree is the shipped form: no build-time source rewriting.
+// Keep it that way - anything generated at build time has to be reproducible from src/sin30/java alone.
+// The module count is 67 and `tools/Generate-ModuleInventory.ps1` reads this tree
+// directly.
+//
+// The payload JAR is mounted by the injectable DLL
+// (native/build/dll/Release/sin30°.dll) and can also be used standalone with
+// -javaagent:sin30°.jar.
+
+tasks.named('shadowJar').configure { configurations = [] }
+
+tasks.named('jar').configure { archiveFileName.set('sin30\u00b0.jar') }
+
+tasks.named('packageDist').configure {
+    doLast {
+        copy {
+            from 'native/build/dll/Release/sin30°.dll'
+            from 'README.md'
+            from 'Panel-GUI.txt'
+            from 'build/verification/module-inventory.json'
+            from 'build/rename-mapping.txt'
+            from('src/sin30/resources/assets/sin30/fonts/OFL.txt') {
+                rename { 'GoogleSans-OFL.txt' }
+            }
+            into sin30DistDir
+        }
+    }
+}

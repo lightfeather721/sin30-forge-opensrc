@@ -1,0 +1,446 @@
+// Release obfuscation pipeline: Forge reobf -> ASM class randomization ->
+// compatibility preprocessing -> ZKM27 -> verification -> native packaging.
+// The two tools are kept outside the project tree under ../obf so their
+// binaries and licenses remain replaceable without changing the payload.
+
+// Applied Gradle scripts do not inherit imports from build.gradle. Keep the
+// ASM dependency on this script's buildscript classpath as well because the
+// compatibility pass rewrites class files before ZKM opens the jar.
+buildscript {
+    repositories { mavenCentral() }
+    dependencies {
+        classpath 'org.ow2.asm:asm:9.6'
+        classpath 'org.ow2.asm:asm-tree:9.6'
+    }
+}
+
+import org.objectweb.asm.ClassReader
+import org.objectweb.asm.ClassWriter
+import org.objectweb.asm.ClassVisitor
+import org.objectweb.asm.FieldVisitor
+import org.objectweb.asm.MethodVisitor
+import org.objectweb.asm.Opcodes
+
+// ForgeGradle can re-evaluate applied scripts while it wires its generated
+// tasks. Keep the task names idempotent across that second evaluation.
+if (tasks.findByName('zkmObfuscate') != null) return
+
+def obfRoot = file("$buildDir/obfuscation")
+def zkmWork = file("$obfRoot/zkm")
+def zkmInput = file("$zkmWork/input.jar")
+def zkmOutput = file("$zkmWork/sin30-zkm.jar")
+def zkmScript = file("$zkmWork/sin30.zkm")
+def zkmLog = file("$zkmWork/ZKM_log.txt")
+def zkmChangeLog = file("$zkmWork/ZKM_ChangeLog.txt")
+def zkmJar = file("$rootDir/../obf/ZelixKlassMaster-27-main/build/libs/zkm27.jar")
+
+def toolJava = {
+    def configured = providers.gradleProperty('sin30Java').orNull
+    if (configured) return file(configured)
+    def javaHome = System.getenv('JAVA_HOME')
+    if (javaHome) {
+        def candidate = file("$javaHome/bin/java.exe")
+        if (candidate.isFile()) return candidate
+    }
+    return file("${System.getProperty('java.home')}/bin/java.exe")
+}
+
+// JNIC turns selected methods into Zig-compiled native code inside the payload
+// JAR. Only cold paths are converted: they run per event or per packet, so the
+// JNI hop is invisible, while per-frame rendering and the patch/event contract
+// stay as Java bytecode.
+// JNIC turns cold-path methods into native code and registers them through
+// RegisterNatives. That shape is itself a fingerprint (a class full of `native`
+// methods plus a JNI_OnLoad/registerNatives pair), so the conversion is off by
+// default and only runs when -Psin30Jnic=cold|all is passed explicitly.
+def jnicScope = (providers.gradleProperty('sin30Jnic').orNull ?: 'none') as String
+def jnicPrefixes = [
+        'client.sin30.account.', 'client.sin30.network.',
+        // Additional cold paths: they run per command, per config load or per
+        // tick, so the JNI hop is invisible. Rendering (render./gui./hud.) and the
+        // patch/event contract stay Java bytecode on purpose.
+        'client.sin30.utils.', 'client.sin30.config.', 'client.sin30.command.', 'client.sin30.manager.'
+]
+def jnicSelection = { File mappingFile ->
+    if (jnicScope == 'none') return []
+    mappingFile.readLines('UTF-8').collect { it.split(' -> ', 2) }
+            .findAll { pair -> pair.size() == 2 && (jnicScope == 'all' || jnicPrefixes.any { pair[0].startsWith(it) }) }
+            .collect { pair -> pair[1] }.unique().sort()
+}
+def jnicTool = file("$rootDir/../obf/jnic-debug/build/libs/jnic.jar")
+def jnicWork = file("$obfRoot/jnic")
+def jnicOutput = file("$jnicWork/sin30-jnic.jar")
+// -Psin30Zkm=off skips ZelixKlassMaster entirely: the payload stays at the
+// ASM-randomized stage and only JNIC rewrites the selected classes. This is the
+// diagnostic build - it removes every ZKM-side assumption (string encryption,
+// flow obfuscation, name rewriting) so a runtime failure can be attributed.
+def zkmEnabled = !((providers.gradleProperty('sin30Zkm').orNull ?: 'on')
+        .equalsIgnoreCase('off'))
+
+// ForgeGradle's mapped official recomp jar contains mojmap names while
+// reobfJar/output.jar contains SRG names. Put the SRG Forge jar first and
+// remove mapped recomp jars from the tool classpath so ZKM resolves the same
+// methods that the payload calls at runtime.
+def obfuscationClasspath = {
+    def files = []
+    def cache = gradle.gradleUserHomeDir
+    def forgeVersion = project.property('forge_version')
+    def forgeSrg = file("$cache/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/${minecraft_version}-${forgeVersion}/forge-${minecraft_version}-${forgeVersion}-srg.jar")
+    if (forgeSrg.isFile()) files << forgeSrg
+
+    def joinedSrg = file("$cache/caches/forge_gradle/mcp_repo/net/minecraft/joined/1.20.1-20230612.114412/joined-1.20.1-20230612.114412-srg.jar")
+    if (joinedSrg.isFile()) files << joinedSrg
+
+    sourceSets.main.compileClasspath.files.each { f ->
+        if (f.isFile() && f.name.endsWith('.jar') &&
+                !f.name.contains('_mapped_official_') &&
+                !f.name.endsWith('-recomp.jar') &&
+                !f.name.endsWith('-sources.jar') &&
+                !f.name.endsWith('-javadoc.jar') &&
+                !f.name.contains('-natives-')) files << f
+    }
+
+    // The generated client references shaded Forge libraries that are not all
+    // visible in compileClasspath on every ForgeGradle cache layout. Add the
+    // local Maven downloader jars as a deterministic fallback.
+    // ForgeGradle's compile classpath already carries the libraries needed to
+    // resolve the payload. Do not sweep the entire Gradle modules cache here.
+    def downloader = file("$cache/caches/forge_gradle/maven_downloader")
+    if (downloader.isDirectory()) {
+        downloader.eachFileRecurse { f ->
+            if (f.isFile() && f.name.endsWith('.jar') &&
+                    !f.name.endsWith('-sources.jar') &&
+                    !f.name.endsWith('-javadoc.jar') &&
+                    !f.name.contains('-natives-') &&
+                    !f.path.contains('\\transforms\\')) files << f
+        }
+    }
+
+    files.findAll { it.isFile() }.unique { it.absolutePath.toLowerCase(Locale.ROOT) }
+}
+
+tasks.register('zkmObfuscate') {
+    group = 'sin30'
+    description = 'Run ASM compatibility preprocessing and ZKM27 on the randomized Forge payload.'
+    dependsOn 'obfuscateClasses'
+    inputs.file zkmJar
+    inputs.file file("$buildDir/rename-mapping.txt")
+    outputs.file zkmOutput
+    outputs.file zkmChangeLog
+    doLast {
+        zkmWork.mkdirs()
+        if (!zkmJar.isFile()) throw new GradleException("ZKM jar missing: $zkmJar")
+        def inputJar = tasks.jar.archiveFile.get().asFile
+        if (!inputJar.isFile()) throw new GradleException("ASM-randomized jar missing: $inputJar")
+        def mappingFile = file("$buildDir/rename-mapping.txt")
+        if (!mappingFile.isFile()) throw new GradleException("ASM rename mapping missing: $mappingFile")
+
+        // Flattened random class names no longer carry reliable Outer$Inner
+        // metadata. Remove InnerClasses while preserving NestHost/NestMembers,
+        // which keeps Java 11+ nest access intact for the JVM verifier.
+        delete zkmInput
+        new java.util.zip.ZipFile(inputJar).withCloseable { original ->
+            new java.util.zip.ZipOutputStream(new FileOutputStream(zkmInput)).withCloseable { output ->
+                for (entry in Collections.list(original.entries())) {
+                    if (entry.directory) continue
+                    byte[] bytes = original.getInputStream(entry).bytes
+                    if (entry.name.endsWith('.class')) {
+                        def writer = new ClassWriter(0)
+                        new ClassReader(bytes).accept(new ClassVisitor(Opcodes.ASM9, writer) {
+                            @Override
+                            void visitInnerClass(String name, String outerName, String innerName, int access) { }
+                        }, 0)
+                        bytes = writer.toByteArray()
+                    }
+                    output.putNextEntry(new java.util.zip.ZipEntry(entry.name))
+                    output.write(bytes)
+                    output.closeEntry()
+                }
+            }
+        }
+
+        def cp = obfuscationClasspath()
+        if (cp.isEmpty()) throw new GradleException('ZKM classpath is empty')
+        def slashPath = { File f -> f.absolutePath.replace('\\', '/') }
+        def classNames = []
+        new java.util.zip.ZipFile(zkmInput).withCloseable { zip ->
+            classNames = Collections.list(zip.entries()).findAll { it.name.endsWith('.class') }
+                    .collect { it.name.substring(0, it.name.length() - 6).replace('/', '.') }
+        }
+        def contractPrefixes = [
+                'asm.patchify.', 'client.sin30.asm.', 'client.sin30.dll.',
+                'client.sin30.patch.', 'client.sin30.command.', 'client.sin30.config.',
+                // Runtime ASM injections emit event owners, field names and
+                // accessors directly into Minecraft bytecode. Keep the full
+                // event contract stable or ZKM can rename a getter after the
+                // patch classes have already been fixed, producing a
+                // NoSuchMethodError on the first tick that reaches the hook.
+                'client.sin30.event.',
+                'client.sin30.settings.', 'client.sin30.utils.misc.',
+                'client.sin30.utils.game.', 'client.sin30.modules.',
+                'client.sin30.manager.', 'client.sin30.hud.',
+                'client.sin30.gui.click.', 'client.sin30.ClientBase',
+                'client.sin30.Sin30Client'
+        ]
+        def contracts = mappingFile.readLines('UTF-8').collect { it.split(' -> ', 2) }
+                .findAll { pair -> pair.size() == 2 && contractPrefixes.any { pair[0].startsWith(it) } }
+                .collect { it[1] }.unique().sort()
+        if (classNames.isEmpty() || contracts.isEmpty()) {
+            throw new GradleException('ZKM27 classes or contract mappings are missing')
+        }
+        def exclusions = classNames.collectMany { [it, "${it} *", "${it} *(*)"] }
+                .join(' and' + System.lineSeparator() + '    ')
+        def contractText = contracts.join(' and' + System.lineSeparator() + '    ')
+        // Classes handed to JNIC must keep plain string constants: JNIC compiles
+        // the method body into C, while ZKM's enhanced encryption replaces each
+        // literal with a per-class decryptor call whose Java semantics do not
+        // survive the C translation. JNIC then encrypts those literals again in
+        // the native image, so nothing is left readable in the class file.
+        def jnicTargets = jnicSelection(mappingFile)
+        def stringExclude = (contracts + jnicTargets).unique().sort()
+                .join(' and' + System.lineSeparator() + '    ')
+        if (zkmEnabled) {
+        zkmScript.text = """classpath ${cp.collect { '\"' + slashPath(it) + '\"' }.join(' ')};
+open \"${slashPath(zkmInput)}\";
+exclude ${exclusions};
+fixedClasses ${contractText};
+stringEncryptionExclude ${stringExclude};
+obfuscate changeLogFileOut=\"${slashPath(zkmChangeLog)}\"
+    encryptStringLiterals=enhanced obfuscateFlow=extraAggressive
+    exceptionObfuscation=heavy keepBalancedLocks=true
+    encryptIntegerConstants=aggressive encryptLongConstants=normal
+    allowMethodParameterChanges=true methodParameterChanges=flowObfuscate
+    autoReflectionHandling=none obfuscateReferences=none
+    localVariables=delete methodParameters=delete
+    lineNumbers=delete;
+saveAll \"${slashPath(zkmOutput)}\";
+"""
+        def defaultExclude = file("$zkmWork/empty-default-exclude.txt")
+        defaultExclude.text = ''
+        delete zkmOutput
+        delete zkmLog
+        delete zkmChangeLog
+
+        exec {
+            workingDir zkmWork
+            commandLine toolJava(), '-Xmx4g', '-jar', zkmJar.absolutePath,
+                    '-de', defaultExclude.absolutePath, zkmScript.absolutePath
+            standardOutput = new FileOutputStream(zkmWork.toPath().resolve('stdout.log').toFile())
+            errorOutput = new FileOutputStream(zkmWork.toPath().resolve('stderr.log').toFile())
+        }
+        def logs = [zkmLog, file("$zkmWork/stdout.log"), file("$zkmWork/stderr.log")]
+                .findAll { it.isFile() }.collect { it.getText('UTF-8') }.join('\n')
+        if (!zkmOutput.isFile() || zkmOutput.length() < 1024 || !zkmChangeLog.isFile()
+                || !logs.contains('Terminating normally.')
+                // `\s` also matches newlines in Java regexes; using horizontal
+                // whitespace prevents a warning line from being joined to a
+                // later token and falsely reporting a ZKM failure.
+                || (logs =~ /(?m)^[ \t]*(ERROR|FATAL ERROR):/).find()) {
+            throw new GradleException("ZKM27 failed; see $zkmLog and $zkmChangeLog")
+        }
+        } else {
+            delete zkmLog
+            delete zkmChangeLog
+            java.nio.file.Files.copy(zkmInput.toPath(), zkmOutput.toPath(),
+                    java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+            logger.lifecycle("ZKM disabled (-Psin30Zkm=off): payload stays at the ASM-randomized stage (${zkmOutput.length()} bytes)")
+        }
+        // ZKM may rewrite the randomized package root even though the ASM
+        // mapping is retained for contract lookup. Resolve the actual class
+        // that owns ModuleInit.load(String, ClassLoader) from the ZKM output
+        // and regenerate the native loader header from that artifact. Using
+        // the pre-ZKM name makes URLClassLoader.loadClass return null at the
+        // first native bootstrap smoke test.
+        def bootstrapClass
+        new java.util.zip.ZipFile(zkmOutput).withCloseable { zip ->
+            Collections.list(zip.entries()).findAll { it.name.endsWith('.class') }.each { entry ->
+                if (bootstrapClass != null) return
+                def reader = new ClassReader(zip.getInputStream(entry).bytes)
+                def found = false
+                reader.accept(new ClassVisitor(Opcodes.ASM9) {
+                    @Override
+                    MethodVisitor visitMethod(int access, String name, String descriptor,
+                                              String signature, String[] exceptions) {
+                        if (name == 'load' && descriptor == '(Ljava/lang/String;Ljava/lang/ClassLoader;)V') {
+                            found = true
+                        }
+                        return null
+                    }
+                }, ClassReader.SKIP_CODE | ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES)
+                if (found) bootstrapClass = reader.className
+            }
+        }
+        if (!bootstrapClass) {
+            throw new GradleException('ZKM output has no ModuleInit.load(String, ClassLoader) bridge')
+        }
+        def bridgeHeader = file('native/dll/src/generated_names.h')
+        bridgeHeader.parentFile.mkdirs()
+        bridgeHeader.text = """\
+// AUTO-GENERATED by zkmObfuscate. DO NOT EDIT, DO NOT COMMIT.
+// Resolved from the post-ZKM payload so the native loader and embedded JAR
+// always use the same class name.
+#pragma once
+#define OZ_BRIDGE_FQCN "${bootstrapClass.replace('/', '.')}"
+"""
+        logger.lifecycle("ZKM bridge: ${bootstrapClass.replace('/', '.')}; generated ${bridgeHeader}")
+        logger.lifecycle("ZKM27 output: ${zkmOutput} (${zkmOutput.length()} bytes), classes=${classNames.size()}, contracts=${contracts.size()}, jnic=${jnicTargets.size()}")
+    }
+}
+
+tasks.register('verifyObfuscatedPayload') {
+    group = 'verification'
+    description = 'Validate ASM/ZKM class, member, manifest and resource contracts before embedding.'
+    dependsOn 'zkmObfuscate'
+    doLast {
+        def originalJar = tasks.jar.archiveFile.get().asFile
+        def memberSet = { byte[] bytes ->
+            def result = new TreeSet<String>()
+            new ClassReader(bytes).accept(new ClassVisitor(Opcodes.ASM9) {
+                @Override
+                org.objectweb.asm.MethodVisitor visitMethod(int access, String name, String desc,
+                        String signature, String[] exceptions) {
+                    result.add('method ' + name + desc)
+                    return null
+                }
+                @Override
+                org.objectweb.asm.FieldVisitor visitField(int access, String name, String desc,
+                        String signature, Object value) {
+                    result.add('field ' + name + ':' + desc)
+                    return null
+                }
+            }, ClassReader.SKIP_CODE | ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES)
+            result
+        }
+        new java.util.zip.ZipFile(originalJar).withCloseable { original ->
+            new java.util.zip.ZipFile(zkmOutput).withCloseable { output ->
+                int classes = 0
+                for (entry in Collections.list(original.entries())) {
+                    if (!entry.name.endsWith('.class')) continue
+                    def target = output.getEntry(entry.name)
+                    if (!target) throw new GradleException("ZKM lost class ${entry.name}")
+                    def bytes = output.getInputStream(target).bytes
+                    if (new ClassReader(bytes).className + '.class' != entry.name) {
+                        throw new GradleException("ZKM changed mapped name ${entry.name}")
+                    }
+                    def missing = memberSet(original.getInputStream(entry).bytes) - memberSet(bytes)
+                    if (missing) throw new GradleException("ZKM broke ${entry.name}: ${missing}")
+                    classes++
+                }
+                for (String name in ['mapping.srg', 'META-INF/MANIFEST.MF']) {
+                    def source = original.getEntry(name)
+                    def resource = output.getEntry(name)
+                    if (!source || !resource || !Arrays.equals(original.getInputStream(source).bytes,
+                            output.getInputStream(resource).bytes)) {
+                        throw new GradleException("ZKM changed runtime resource ${name}")
+                    }
+                }
+                def manifest = new java.util.jar.Manifest(output.getInputStream(output.getEntry('META-INF/MANIFEST.MF'))).mainAttributes
+                for (String key in ['Premain-Class', 'Agent-Class']) {
+                    def name = manifest.getValue(key)
+                    if (!name || !output.getEntry(name.replace('.', '/') + '.class')) {
+                        throw new GradleException("ZKM lost ${key}: ${name}")
+                    }
+                }
+                logger.lifecycle("verifyObfuscatedPayload: validated ${classes} classes, members, manifest and resources")
+            }
+        }
+    }
+}
+
+tasks.register('jnicObfuscate') {
+    group = 'sin30'
+    description = 'Compile the JNIC-selected payload classes into a Zig-built native ' +
+                  'library and rewrite them as native methods.'
+    dependsOn 'verifyObfuscatedPayload'
+    inputs.file zkmOutput
+    inputs.file file("$buildDir/rename-mapping.txt")
+    inputs.file jnicTool
+    inputs.property 'scope', jnicScope
+    outputs.file jnicOutput
+    onlyIf { jnicScope != 'none' && jnicTool.isFile() }
+    doLast {
+        jnicWork.mkdirs()
+        def mappingFile = file("$buildDir/rename-mapping.txt")
+        def targets = jnicSelection(mappingFile)
+        if (targets.isEmpty()) throw new GradleException("sin30Jnic=${jnicScope} selected no classes")
+        def slashPath = { File f -> f.absolutePath.replace('\\', '/') }
+        def includes = targets.collect { "  - '" + it.replace('.', '/') + "'" }.join('\n')
+        def config = file("$jnicWork/config.yml")
+        // Single quotes matter: a double-quoted YAML scalar treats the backslash
+        // in a Windows path as an escape and JNIC then sees an empty input.
+        config.text = """input: '${slashPath(zkmOutput)}'
+output: '${slashPath(jnicOutput)}'
+libs:
+  - '${slashPath(zkmOutput)}'
+target:
+  - WINDOWS_X86_64
+includes:
+${includes}
+excludes:
+  - ''
+obfuscation:
+  stringEncryption: true
+  flowObfuscation: false
+  antiDebug: false
+"""
+        delete jnicOutput
+        def zigGlobal = file("$jnicWork/zig-global")
+        def zigLocal = file("$jnicWork/zig-local")
+        zigGlobal.mkdirs()
+        zigLocal.mkdirs()
+        exec {
+            workingDir jnicWork
+            // Zig refuses to create its cache under %LOCALAPPDATA% inside the
+            // build sandbox, so both cache roots live next to the output.
+            environment 'ZIG_GLOBAL_CACHE_DIR', zigGlobal.absolutePath
+            environment 'ZIG_LOCAL_CACHE_DIR', zigLocal.absolutePath
+            commandLine toolJava(), '-Xmx3g', '-jar', jnicTool.absolutePath
+            standardOutput = new FileOutputStream(new File(jnicWork, 'jnic-stdout.log'))
+            errorOutput = new FileOutputStream(new File(jnicWork, 'jnic-stderr.log'))
+        }
+        if (!jnicOutput.isFile() || jnicOutput.length() < 1024) {
+            throw new GradleException("JNIC produced no payload; see $jnicWork/jnic-stderr.log")
+        }
+        int nativeMethods = 0
+        long datBytes = 0
+        int datEntries = 0
+        new java.util.zip.ZipFile(jnicOutput).withCloseable { zip ->
+            for (entry in Collections.list(zip.entries())) {
+                if (entry.name.startsWith('cn/sky/jnic/') && entry.name.endsWith('.dat')) {
+                    datEntries++
+                    datBytes += entry.size
+                }
+            }
+            for (String className in targets) {
+                def entry = zip.getEntry(className.replace('.', '/') + '.class')
+                if (entry == null) throw new GradleException("JNIC dropped ${className}")
+                new ClassReader(zip.getInputStream(entry).bytes).accept(new ClassVisitor(Opcodes.ASM9) {
+                    @Override
+                    MethodVisitor visitMethod(int access, String methodName, String descriptor,
+                                              String signature, String[] exceptions) {
+                        if ((access & Opcodes.ACC_NATIVE) != 0) nativeMethods++
+                        return null
+                    }
+                }, ClassReader.SKIP_CODE | ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES)
+            }
+            def manifestEntry = zip.getEntry('META-INF/MANIFEST.MF')
+            if (manifestEntry == null) throw new GradleException('JNIC dropped the manifest')
+            def manifest = new java.util.jar.Manifest(zip.getInputStream(manifestEntry)).mainAttributes
+            for (String key in ['Premain-Class', 'Agent-Class']) {
+                if (!manifest.getValue(key)) throw new GradleException("JNIC dropped ${key}")
+            }
+            if (zip.getEntry('mapping.srg') == null) throw new GradleException('JNIC dropped mapping.srg')
+        }
+        if (datEntries < 1) throw new GradleException('JNIC produced no encrypted native library')
+        // A failed zig compile still writes a stub data file (a few bytes with zero libraries),
+        // which would ship ACC_NATIVE methods without any native code behind them.
+        if (datBytes < 65536) {
+            throw new GradleException("JNIC native image is only ${datBytes} bytes; the zig compile " +
+                    'most likely failed (see build/obfuscation/jnic/jnic-stdout.log)')
+        }
+        if (nativeMethods < 1) throw new GradleException('JNIC converted no method')
+        logger.lifecycle("JNIC: ${targets.size()} classes, ${nativeMethods} native methods, " +
+                "${datEntries} native image(s) ${datBytes} bytes -> ${jnicOutput} (${jnicOutput.length()} bytes)")
+    }
+}
+
