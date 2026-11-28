@@ -127,11 +127,6 @@ vcpkg 是可选的：找到就用它的工具链（保持历史 CRT triplet）�
 - 旧产物被占用时用 `-DistDir` 换目录，不要删正在被使用的文件。
 - 发布到 GitHub 时只带源码 + 文档 + `.gitignore`；`build/`、`.dependencies/`、`native/build/`、`native/sin30°.jar`、`ZKM_log.txt`、`ChangeLog.txt`、`hs_err_pid*.log` 都在忽略列表里。
 
-## 9. 命名卫生
-
-**不要引入其它客户端或社区项目的名字**：注释、资源文件名、GLSL uniform、类名都算。新增代码一律用本项目自己的命名。
-
-## 10. 提交
 
 ```powershell
 git add -A
