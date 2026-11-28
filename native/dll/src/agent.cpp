@@ -1,4 +1,4 @@
-﻿// ============================================================================
+// ============================================================================
 // sin30 - native agent entry points (the single Java entry of the payload)
 //
 // Injection chain (keep in sync with AGENTS.md / CLAUDE.md):
@@ -41,6 +41,11 @@ namespace sin30::agent {
 namespace {
 
 std::atomic<bool> g_attach_started{false};
+// Set by Agent_OnLoad before it touches the VM: a -agentpath launch loads this
+// image from the JVM's own agent loader, and the DllMain worker must then stay
+// out of the way (a GetEnv from an unregistered thread during VM init faults
+// inside jvm.dll with 0xC0000005).
+std::atomic<bool> g_launcher_entry{false};
 
 #ifdef SIN30_AGENT_BREADCRUMB
 // Bounded diagnostic trail for the entry path: every stage appends one line to
@@ -377,6 +382,11 @@ jint attach(JavaVM* vm, const char* options) {
     return JNI_OK;
 }
 
+// Claimed by the launcher entry (-agentpath) so DllMain's worker can back off.
+void note_launcher_entry() { g_launcher_entry.store(true); }
+bool launcher_entry_owned() { return g_launcher_entry.load(); }
+bool bootstrap_started() { return g_attach_started.load(); }
+
 unsigned long run_attach(void* reserved) {
     (void)reserved;
     breadcrumb("run-attach");
@@ -409,6 +419,49 @@ Agent_OnAttach(JavaVM* vm, char* options, void* reserved) {
     return sin30::agent::attach(vm, options);
 }
 
+// Launcher form: `-agentpath:"<dir>\sin30.dll"` makes the JVM call Agent_OnLoad
+// during VM creation, which is the only way to mount the payload without an
+// injector and without a Java agent. Late attach paths (Attach API, LoadLibraryW,
+// jcmd, a remote thread) reach Agent_OnAttach instead; both entries funnel into
+// the same gated bootstrap, so the payload still boots exactly once.
+//
+// Agent_OnLoad runs on the primordial thread, which is already a JavaThread, so
+// attach()'s GetEnv succeeds and the comment about manual mapping above does not
+// apply here.
+namespace {
+
+// Agent_OnLoad body after the VM finished initialising. The launcher entry itself
+// must not touch the VM: HotSpot calls Agent_OnLoad from inside Threads::create_vm
+// and a GetEnv / AttachCurrentThread there faults in jvm.dll (0xC0000005 writing to
+// null+0x10) because the primordial thread's thread-local storage is not published
+// yet. Waiting for VMInit and then attaching from a fresh thread is the safe order.
+DWORD WINAPI deferred_launcher_attach(LPVOID param) {
+    JavaVM* vm = static_cast<JavaVM*>(param);
+    Sleep(1500);
+    sin30::log::info("deferred launcher attach: VM should be initialised by now");
+    sin30::agent::attach(vm, nullptr);
+    return 0;
+}
+
+}  // namespace
+
+extern "C" __declspec(dllexport) jint JNICALL
+Agent_OnLoad(JavaVM* vm, char* options, void* reserved) {
+    (void)reserved;
+    (void)options;
+    sin30::log::init();
+    sin30::log::info("Agent_OnLoad entry (-agentpath)");
+    sin30::agent::note_launcher_entry();
+    HANDLE t = CreateThread(nullptr, 0, deferred_launcher_attach, vm, 0, nullptr);
+    if (!t) {
+        sin30::log::error("CreateThread(deferred launcher attach) failed: %lu", GetLastError());
+        return JNI_ERR;
+    }
+    CloseHandle(t);
+    sin30::log::info("Agent_OnLoad accepted; attach deferred past VM init");
+    return JNI_OK;
+}
+
 // Remote-thread entry used by the injector: CreateRemoteThread(pid,
 // base + RVA(Sin30Attach), nullptr). Returns 0 when Agent_OnAttach accepted the
 // bootstrap, 1 when no JVM was found, 2 when Agent_OnAttach failed.
@@ -424,7 +477,21 @@ BOOL APIENTRY DllMain(HMODULE module, DWORD reason, LPVOID) {
         // Never touch JNI from inside DllMain (loader lock). The wait for the
         // VM and the attach both happen on this worker; Agent_OnAttach's gates
         // make a concurrent injector-side Sin30Attach call a no-op.
+        //
+        // `-agentpath` also lands here, but the JVM then calls Agent_OnLoad on its
+        // own thread a few milliseconds later. Racing that with this worker is what
+        // crashed on 2026-11-28 (0xC0000005 writing to 0x10 inside jvm.dll: GetEnv
+        // from a thread the VM has not registered yet), so give the launcher entry a
+        // short window to claim the bootstrap first.
         HANDLE t = CreateThread(nullptr, 0, [](LPVOID) -> DWORD {
+            for (int i = 0; i < 100; ++i) {
+                if (sin30::agent::launcher_entry_owned()) {
+                    sin30::agent::breadcrumb("launcher-entry-owns-bootstrap");
+                    return 0ul;
+                }
+                if (sin30::agent::bootstrap_started()) return 0ul;
+                Sleep(10);
+            }
             return static_cast<DWORD>(sin30::agent::run_attach(nullptr));
         }, nullptr, 0, nullptr);
         sin30::agent::breadcrumb(t ? "worker-started" : "worker-failed");

@@ -8,12 +8,13 @@ Minecraft **1.20.1 / Forge 47.4.20 / Java 17 / Mojmap** 的客户端载荷，产
 
 | 产物 | 来源 | 说明 |
 |---|---|---|
-| `sin30°.jar` | `jar` 任务 → 混淆链 | 载荷本体，可被 DLL 挂载，也可 `-javaagent` 挂 |
-| `sin30°.dll` | `native/dll`（CMake） | 原生载荷，内嵌 ChaCha20 加密的 JAR，导出 attach 入口 |
+| `sin30°.jar` | `jar` 任务 → 混淆链 | 载荷本体；由原生侧（DLL 内嵌 / `-agentpath` / 远程线程）解密后定义到游戏类加载器。单独 `-javaagent` 只提供 `Instrumentation`，不会启动模块 |
+| `sin30°.dll` | `native/dll`（CMake） | 原生载荷，内嵌 ChaCha20 加密的 JAR，导出 `Sin30Attach` / `Agent_OnAttach` / `Agent_OnLoad` 三个入口 |
 
 - 包名 `client.sin30`；Java 侧用自研 ASM patch 框架 `asm/patchify`（不是 Mixin）。
 - **本树没有 GUI 注入器**：`native/loader/`、`design/`、Qt 依赖、`sin30°.exe` 相关任务与脚本全部不存在。
 - **单一版本**：模块数固定 **67**，源码即最终形态。不存在第二套源码，也没有构建期源码重写，不要引入。
+- **三个入口、一条链**：`sin30°.dll` 导出 `Sin30Attach`（注入器远程线程）、`Agent_OnAttach`（晚期 attach：Attach API / `jcmd` / LoadLibraryW）与 `Agent_OnLoad`（`-agentpath` 启动期加载）。`Agent_OnLoad` 里**不要**直接碰 VM——HotSpot 此时还没发布 primordial 线程的 TLS，`GetEnv` 会 0xC0000005 崩在 `jvm.dll`；正确做法是把 attach 延后到 VM 就绪（`agent.cpp` 的 `deferred_launcher_attach` 等 1500ms）。DllMain 的 worker 会先让 launcher 认领 bootstrap（`launcher_entry_owned()` 轮询 1s）再决定是否自己 attach，避免两条路径抢同一个 JVM。
 
 ## 2. 单一版本（重要）
 
